@@ -153,7 +153,7 @@ class MockAuth {
 
   async signInWithPopup() {
     const email = localStorage.getItem("sabit_profile_email") || "anoopbrown0@gmail.com";
-    const name = localStorage.getItem("sabit_profile_name") || "Anoop Brown";
+    const name = localStorage.getItem("sabit_profile_name") || "User";
     const safeUid = `user_${btoa(email.toLowerCase()).replace(/[^a-zA-Z0-9]/g, '_')}`;
     this.currentUser = {
       uid: safeUid,

@@ -7,7 +7,7 @@ export const UserBanner: React.FC = () => {
   const [isDraggingAvatar, setIsDraggingAvatar] = useState(false);
   const [isDraggingCover, setIsDraggingCover] = useState(false);
   const [profileName, setProfileName] = useState(() => {
-    return localStorage.getItem("sabit_profile_name") || "Anoop Brown";
+    return localStorage.getItem("sabit_profile_name") || "User";
   });
   const [profileLocation, setProfileLocation] = useState(() => {
     return localStorage.getItem("sabit_profile_location") || "Gurgaon, India";
@@ -67,7 +67,7 @@ export const UserBanner: React.FC = () => {
       if (customEvent.detail) {
         setProfileName(customEvent.detail);
       } else {
-        setProfileName(localStorage.getItem("sabit_profile_name") || "Anoop Brown");
+        setProfileName(localStorage.getItem("sabit_profile_name") || "User");
       }
       setProfileLocation(localStorage.getItem("sabit_profile_location") || "Gurgaon, India");
       setProfileBio(localStorage.getItem("sabit_profile_bio") || "High-performance individual cultivating daily consistency, resilience, and laser-focused attention to craft long-term positive routines.");

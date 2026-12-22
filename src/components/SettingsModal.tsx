@@ -82,7 +82,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
   useEffect(() => {
     if (isOpen) {
-      setProfileName(localStorage.getItem("sabit_profile_name") || "Anoop Brown");
+      setProfileName(localStorage.getItem("sabit_profile_name") || "User");
       setProfileEmail(localStorage.getItem("sabit_profile_email") || "anoop@sabit.ai");
       setShowTips(localStorage.getItem("sabit_show_tips") !== "false");
       setShowConfirmReset(false);

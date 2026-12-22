@@ -46,7 +46,12 @@ const getFirstDayOfWeek = (monthName: string, yearStr: string): number => {
 };
 
 const getTimeBasedGreeting = (): string => {
-  return "Good Morning";
+  const now = new Date();
+  const hour = now.getHours() + now.getMinutes() / 60;
+  if (hour >= 5 && hour < 12) return "Good Morning";
+  if (hour >= 12 && hour < 16.5) return "Good Afternoon";
+  if (hour >= 16.5 && hour < 19.5) return "Good Evening";
+  return "Good Night";
 };
 
 export const Header: React.FC<HeaderProps> = ({

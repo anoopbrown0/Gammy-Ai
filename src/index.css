@@ -419,4 +419,361 @@ button:not([disabled]):not(.cursor-not-allowed):not(.day-cell-btn):not(.no-hover
     inset 0 1px 0 0 rgba(255, 255, 255, 1);
 }
 
+/* ==========================================================================
+   Live Time-of-Day Sky Scene Animations (compositor-only)
+   ========================================================================== */
+@keyframes todCloudDrift {
+  0% {
+    transform: translate3d(-34%, 0, 0);
+  }
+  50% {
+    transform: translate3d(48%, -3px, 0);
+  }
+  100% {
+    transform: translate3d(132%, 0, 0);
+  }
+}
 
+@keyframes todTwinkle {
+  0%, 100% {
+    opacity: 0.22;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes todStarCross {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.8) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25) rotate(18deg);
+  }
+}
+
+@keyframes todGlowPulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes todRaySpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes todRaySpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes todAuroraWave {
+  0% {
+    transform: translate3d(-8%, 0, 0) scaleX(0.96) skewX(-6deg);
+    opacity: 0.32;
+  }
+  50% {
+    transform: translate3d(8%, -5px, 0) scaleX(1.06) skewX(6deg);
+    opacity: 0.62;
+  }
+  100% {
+    transform: translate3d(-8%, 0, 0) scaleX(0.96) skewX(-6deg);
+    opacity: 0.32;
+  }
+}
+
+@keyframes todSunshaftSway {
+  0%, 100% {
+    transform: rotate(-18deg) translate3d(-6px, 0, 0);
+    opacity: 0.16;
+  }
+  50% {
+    transform: rotate(-12deg) translate3d(8px, 0, 0);
+    opacity: 0.32;
+  }
+}
+
+@keyframes todMistDrift {
+  0% {
+    transform: translate3d(-10%, 0, 0);
+    opacity: 0.32;
+  }
+  50% {
+    transform: translate3d(10%, -2px, 0);
+    opacity: 0.56;
+  }
+  100% {
+    transform: translate3d(-10%, 0, 0);
+    opacity: 0.32;
+  }
+}
+
+@keyframes todShootingStar {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(22deg) scaleX(0.4);
+    opacity: 0;
+  }
+  3% {
+    opacity: 0.95;
+    transform: translate3d(16px, 6px, 0) rotate(22deg) scaleX(1);
+  }
+  11% {
+    transform: translate3d(195px, 78px, 0) rotate(22deg) scaleX(0.85);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(195px, 78px, 0) rotate(22deg) scaleX(0.85);
+    opacity: 0;
+  }
+}
+
+@keyframes todShootingStarAlt {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(17deg) scaleX(0.5);
+    opacity: 0;
+  }
+  3% {
+    opacity: 0.85;
+    transform: translate3d(18px, 5px, 0) rotate(17deg) scaleX(1);
+  }
+  10% {
+    transform: translate3d(160px, 48px, 0) rotate(17deg) scaleX(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(160px, 48px, 0) rotate(17deg) scaleX(0.8);
+    opacity: 0;
+  }
+}
+
+@keyframes todBirdGlide {
+  0% {
+    transform: translate3d(-18%, 2px, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  38% {
+    transform: translate3d(38%, -8px, 0);
+    opacity: 0.82;
+  }
+  70% {
+    transform: translate3d(82%, -2px, 0);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(125%, -10px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes todWingFlap {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.45);
+  }
+}
+
+@keyframes todFireflyFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0.15;
+  }
+  35% {
+    transform: translate3d(8px, -11px, 0) scale(1.15);
+    opacity: 0.92;
+  }
+  70% {
+    transform: translate3d(-6px, -18px, 0) scale(0.95);
+    opacity: 0.55;
+  }
+}
+
+@keyframes todMoteRise {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.65;
+  }
+  75% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(14px, -38px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes todWindowFlicker {
+  0%, 100% {
+    opacity: 0.68;
+    transform: scale(0.95);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  75% {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes todShimmer {
+  0%, 100% {
+    transform: translate3d(-12%, 0, 0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(12%, 0, 0);
+    opacity: 0.55;
+  }
+}
+
+@keyframes todBobSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+.animate-tod-cloud-slow {
+  animation: todCloudDrift 36s linear infinite;
+}
+
+.animate-tod-cloud-mid {
+  animation: todCloudDrift 26s linear infinite;
+}
+
+.animate-tod-cloud-fast {
+  animation: todCloudDrift 19s linear infinite;
+}
+
+.animate-tod-twinkle {
+  animation: todTwinkle 3.2s ease-in-out infinite;
+}
+
+.animate-tod-star-cross {
+  animation: todStarCross 4.2s ease-in-out infinite;
+}
+
+.animate-tod-glow {
+  animation: todGlowPulse 4.6s ease-in-out infinite;
+}
+
+.animate-tod-spin {
+  animation: todRaySpin 42s linear infinite;
+}
+
+.animate-tod-spin-reverse {
+  animation: todRaySpinReverse 64s linear infinite;
+}
+
+.animate-tod-aurora {
+  animation: todAuroraWave 14s ease-in-out infinite;
+}
+
+.animate-tod-aurora-slow {
+  animation: todAuroraWave 20s ease-in-out infinite reverse;
+}
+
+.animate-tod-sunshaft {
+  animation: todSunshaftSway 9s ease-in-out infinite;
+}
+
+.animate-tod-mist {
+  animation: todMistDrift 16s ease-in-out infinite;
+}
+
+.animate-tod-shoot {
+  animation: todShootingStar 8.5s ease-out infinite;
+}
+
+.animate-tod-shoot-alt {
+  animation: todShootingStarAlt 13s ease-out 4.2s infinite;
+}
+
+.animate-tod-bird {
+  animation: todBirdGlide 18s linear infinite;
+}
+
+.animate-tod-bird-slow {
+  animation: todBirdGlide 25s linear -8s infinite;
+}
+
+.animate-tod-wing {
+  transform-origin: center;
+  animation: todWingFlap 0.9s ease-in-out infinite;
+}
+
+.animate-tod-firefly {
+  animation: todFireflyFloat 6.5s ease-in-out infinite;
+}
+
+.animate-tod-mote {
+  animation: todMoteRise 7.5s ease-in-out infinite;
+}
+
+.animate-tod-window {
+  animation: todWindowFlicker 4.4s ease-in-out infinite;
+}
+
+.animate-tod-shimmer {
+  animation: todShimmer 6.5s ease-in-out infinite;
+}
+
+.animate-tod-bob {
+  animation: todBobSlow 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tod-cloud-slow,
+  .animate-tod-cloud-mid,
+  .animate-tod-cloud-fast,
+  .animate-tod-twinkle,
+  .animate-tod-star-cross,
+  .animate-tod-glow,
+  .animate-tod-spin,
+  .animate-tod-spin-reverse,
+  .animate-tod-aurora,
+  .animate-tod-aurora-slow,
+  .animate-tod-sunshaft,
+  .animate-tod-mist,
+  .animate-tod-shoot,
+  .animate-tod-shoot-alt,
+  .animate-tod-bird,
+  .animate-tod-bird-slow,
+  .animate-tod-wing,
+  .animate-tod-firefly,
+  .animate-tod-mote,
+  .animate-tod-window,
+  .animate-tod-shimmer,
+  .animate-tod-bob {
+    animation: none !important;
+  }
+}

@@ -22,7 +22,7 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
   currentDay,
   currentMonth,
   currentYear,
-  userName = "Anoop Brown",
+  userName = "User",
   currentStreak = 17,
   isDark = true,
 }) => {
@@ -32,7 +32,7 @@ export const SocialShareModal: React.FC<SocialShareModalProps> = ({
 
   // Retrieve user's configured profile name & custom avatar if saved
   const [profileName, setProfileName] = useState(() => {
-    return localStorage.getItem("sabit_profile_name") || userName || "Anoop Brown";
+    return localStorage.getItem("sabit_profile_name") || userName || "User";
   });
   const [profileAvatar, setProfileAvatar] = useState<string | null>(() => {
     return localStorage.getItem("sabit_banner_image") || null;

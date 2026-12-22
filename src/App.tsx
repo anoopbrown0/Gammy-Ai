@@ -485,14 +485,14 @@ export default function App() {
   const [selectedHabitId, setSelectedHabitId] = useState<string>("all");
 
   const motivationalQuotes = [
-    "Don't count the days, make the days count. You've got this, Anoop!",
+    "Don't count the days, make the days count. You've got this!",
     "The secret of your future is hidden in your daily routine.",
     "Consistency beats talent every single time. Keep showing up!",
     "Success doesn't come from what you do occasionally, it comes from what you do consistently.",
     "Beast mode is not a setting; it's a state of mind! Unleash it today!",
-    "Anoop, your future self is thanking you for not giving up right now.",
+    "Your future self is thanking you for not giving up right now.",
     "Discipline is choosing between what you want now and what you want most.",
-    "Only 1% of people stick to their habits. You are the 1%, Anoop!",
+    "Only 1% of people stick to their habits. You are the 1%!",
     "Every day is a clean ledger. Write a masterclass today!"
   ];
 
@@ -1053,7 +1053,7 @@ export default function App() {
           onClose={() => setIsPaymentModalOpen(false)}
           isDark={isDark}
           userEmail={user?.email || localStorage.getItem("sabit_profile_email") || "anoopbrown0@gmail.com"}
-          userName={user?.displayName || localStorage.getItem("sabit_profile_name") || "Anoop Brown"}
+          userName={user?.displayName || localStorage.getItem("sabit_profile_name") || "User"}
           onPaymentSuccess={(plan, method, txnId) => {
             triggerToast(`Gammy Lifetime Pass activated! Txn ID: ${txnId}`);
           }}
@@ -1638,7 +1638,7 @@ export default function App() {
           currentDay={currentDay}
           currentMonth={currentMonth}
           currentYear={currentYear}
-          userName={user?.displayName || localStorage.getItem("sabit_profile_name") || "Anoop"}
+          userName={user?.displayName || localStorage.getItem("sabit_profile_name") || "User"}
           userEmail={user?.email || "anoopbrown0@gmail.com"}
           currentStreak={currentStreak}
           isDark={isDark}
@@ -1650,7 +1650,7 @@ export default function App() {
           onClose={() => setIsPaymentModalOpen(false)}
           isDark={isDark}
           userEmail={user?.email || localStorage.getItem("sabit_profile_email") || "anoopbrown0@gmail.com"}
-          userName={user?.displayName || localStorage.getItem("sabit_profile_name") || "Anoop Brown"}
+          userName={user?.displayName || localStorage.getItem("sabit_profile_name") || "User"}
           onPaymentSuccess={(plan, method, txnId) => {
             setIsPro(true);
             localStorage.setItem("gammy_is_pro", "true");

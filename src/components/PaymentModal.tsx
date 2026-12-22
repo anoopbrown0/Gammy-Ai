@@ -53,7 +53,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
   onClose,
   isDark = true,
   userEmail = "anoopbrown0@gmail.com",
-  userName = "Anoop Brown",
+  userName = "User",
   onPaymentSuccess,
 }) => {
   const plan = PAYMENT_PLANS[0];
@@ -144,7 +144,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
           image: "/favicon.svg",
           order_id: orderData.orderId,
           prefill: {
-            name: userName || "Anoop Brown",
+            name: userName || "User",
             email: userEmail || "anoopbrown0@gmail.com",
             contact: "9999999999",
           },

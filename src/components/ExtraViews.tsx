@@ -31,7 +31,7 @@ export const PerformanceView: React.FC<PerformanceViewProps> = ({
 }) => {
   const [activeMetric, setActiveMetric] = useState<"consistency" | "velocity" | "focus">("consistency");
   const [profileName, setProfileName] = useState(() => {
-    return localStorage.getItem("sabit_profile_name") || "Anoop Brown";
+    return localStorage.getItem("sabit_profile_name") || "User";
   });
 
   useEffect(() => {
@@ -144,7 +144,7 @@ export const PerformanceView: React.FC<PerformanceViewProps> = ({
               Personal Goal Velocity
             </h4>
             <p className="text-xs leading-relaxed font-medium">
-              "Every repetition is a vote for the person you want to become. You are maintaining a masterfully consistent path, Anoop."
+              "Every repetition is a vote for the person you want to become. You are maintaining a masterfully consistent path."
             </p>
             <div className="pt-2 flex items-center gap-2 text-[10px] font-bold text-purple-200 uppercase tracking-wider">
               <LucideIcon name="Award" size={12} />
@@ -210,7 +210,7 @@ export const PerformanceView: React.FC<PerformanceViewProps> = ({
 };
 
 
-// ACCOUNT VIEW: Anoop's Profile & Personalized Success Hub
+// ACCOUNT VIEW: User Profile & Personalized Success Hub
 interface AccountViewProps {
   isDark: boolean;
   setIsDark: (dark: boolean) => void;
@@ -749,7 +749,7 @@ export const SignOutView: React.FC<SignOutViewProps> = ({
 }) => {
   const [sliderVal, setSliderVal] = useState(0);
   const [profileName, setProfileName] = useState(() => {
-    return localStorage.getItem("sabit_profile_name") || "Anoop Brown";
+    return localStorage.getItem("sabit_profile_name") || "User";
   });
 
   useEffect(() => {

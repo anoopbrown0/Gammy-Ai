@@ -360,7 +360,7 @@ app.post("/api/payments/razorpay/create-order", async (req, res) => {
       name: "Gammy",
       description: "Gammy Pro Lifetime Pass (Unlimited Habits)",
       prefill: {
-        name: userName || "Anoop Brown",
+        name: userName || "User",
         email: userEmail || "anoopbrown0@gmail.com",
       },
       notes: {

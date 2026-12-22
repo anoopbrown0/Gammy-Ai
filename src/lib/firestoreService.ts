@@ -273,7 +273,7 @@ export async function handleRedirectAuthResult() {
 export async function loginWithGoogle() {
   if (!isFirebaseEnabled || !auth) {
     const defaultEmail = localStorage.getItem("sabit_profile_email") || "anoopbrown0@gmail.com";
-    const defaultName = localStorage.getItem("sabit_profile_name") || "Anoop Brown";
+    const defaultName = localStorage.getItem("sabit_profile_name") || "User";
     const safeUid = `user_${btoa(defaultEmail.toLowerCase()).replace(/[^a-zA-Z0-9]/g, '_')}`;
     const userObj = {
       uid: safeUid,
