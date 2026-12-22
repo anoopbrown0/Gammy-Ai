@@ -268,8 +268,8 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
     <div
       className={`min-h-screen flex flex-col font-home transition-colors duration-300 relative overflow-x-hidden ${
         isDark
-          ? "dark bg-gradient-to-b from-[#030612] via-[#060B1E] to-[#04091A] text-slate-100 selection:bg-blue-600 selection:text-white"
-          : "bg-gradient-to-b from-[#F8FAFC] via-[#F1F5F9] to-[#E2E8F0] text-slate-900 selection:bg-blue-100 selection:text-blue-950"
+          ? "dark bg-[radial-gradient(ellipse_90%_55%_at_50%_-10%,rgba(59,130,246,0.28),transparent_70%),radial-gradient(ellipse_70%_45%_at_90%_25%,rgba(99,102,241,0.16),transparent_65%),radial-gradient(ellipse_60%_45%_at_10%_65%,rgba(14,165,233,0.12),transparent_65%),linear-gradient(180deg,#040817_0%,#07112B_38%,#050C20_72%,#030714_100%)] text-slate-100 selection:bg-blue-500 selection:text-white"
+          : "bg-[radial-gradient(ellipse_90%_50%_at_50%_-10%,rgba(147,197,253,0.45),transparent_65%),radial-gradient(ellipse_65%_40%_at_90%_22%,rgba(199,210,254,0.4),transparent_60%),radial-gradient(ellipse_55%_40%_at_8%_62%,rgba(186,230,253,0.32),transparent_60%),linear-gradient(180deg,#FFFFFF_0%,#F4F8FF_45%,#ECF2FF_100%)] text-slate-900 selection:bg-blue-100 selection:text-blue-950"
       }`}
     >
       {/* Clean Minimal Blue-Toned Elastic Grid with Finer Blocks & Moving Hover Cursor */}
@@ -277,10 +277,10 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
 
       {/* 1. CLEAN ARCHITECTURAL NAVBAR */}
       <header
-        className={`w-full sticky top-0 z-50 transition-colors backdrop-blur-xl border-b ${
+        className={`w-full sticky top-0 z-50 transition-colors backdrop-blur-2xl border-b ${
           isDark
-            ? "bg-[#030612]/80 border-white/[0.08]"
-            : "bg-white/85 border-slate-200/80"
+            ? "bg-[#04091A]/70 border-white/[0.06]"
+            : "bg-white/75 border-slate-200/70"
         }`}
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
@@ -364,10 +364,20 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
       </header>
 
       {/* 2. HERO SECTION */}
-      <section className="relative pt-16 sm:pt-24 pb-16 sm:pb-24 max-w-5xl mx-auto px-4 sm:px-6 text-center z-10">
+      <section className="relative pt-20 sm:pt-28 pb-16 sm:pb-24 max-w-5xl mx-auto px-4 sm:px-6 text-center z-10">
+        {/* Soft Ambient Gradient Halo */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 w-[min(780px,92vw)] h-[320px] rounded-full blur-3xl -z-10 ${
+            isDark
+              ? "bg-gradient-to-r from-blue-600/20 via-sky-500/18 to-indigo-600/20"
+              : "bg-gradient-to-r from-blue-300/35 via-sky-200/40 to-indigo-300/30"
+          }`}
+        />
+
         {/* Clean Unboxed Hero Kicker */}
         <p className={`text-xs font-medium tracking-wide mb-6 flex flex-wrap items-center justify-center gap-2 ${
-          isDark ? "text-sky-300" : "text-blue-700"
+          isDark ? "text-sky-300/95" : "text-blue-700"
         }`}>
           <span>2,840+ builders tracking daily</span>
           <span aria-hidden="true" className="opacity-40">·</span>
@@ -388,8 +398,8 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
             <span
               className={`text-transparent bg-clip-text ${
                 isDark
-                  ? "bg-gradient-to-r from-blue-300 via-sky-200 to-cyan-300"
-                  : "bg-gradient-to-r from-blue-700 via-indigo-700 to-sky-700"
+                  ? "bg-gradient-to-r from-sky-300 via-blue-300 to-indigo-300"
+                  : "bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-600"
               }`}
             >
               stick.
@@ -399,20 +409,19 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
 
         {/* Subtitle */}
         <p
-          className={`mt-6 sm:mt-8 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed font-normal ${
-            isDark ? "text-slate-300" : "text-slate-700"
+          className={`mt-6 sm:mt-7 text-base sm:text-lg max-w-xl mx-auto leading-relaxed font-normal ${
+            isDark ? "text-slate-300/90" : "text-slate-600"
           }`}
         >
-          Track core habits on an instantaneous 31-day visual matrix. Multi-device cloud sync,
-          individual account isolation, and 24/7 behavioral AI coaching in a calm, distraction-free space.
+          Track core habits on an instant 31-day visual matrix with cloud sync and calm daily focus.
         </p>
 
         {/* Clean Primary & Secondary CTAs */}
-        <div className="mt-9 sm:mt-11 flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-md mx-auto w-full">
+        <div className="mt-9 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-md mx-auto w-full">
           <button
             type="button"
             onClick={() => onOpenAuth("signup")}
-            className="w-full sm:w-auto px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/25 hover:shadow-blue-500/40 whitespace-nowrap shrink-0"
+            className="w-full sm:w-auto px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 hover:from-blue-500 hover:via-indigo-500 hover:to-sky-400 text-white shadow-lg shadow-blue-600/30 hover:shadow-sky-500/35 whitespace-nowrap shrink-0"
           >
             <span>Start Tracking Free</span>
             <LucideIcon name="ArrowRight" size={15} strokeWidth={2} />
@@ -456,30 +465,30 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
         {/* Key Metrics Three-Column Clean Strip */}
         <div
           className={`grid grid-cols-3 divide-x mt-14 pt-8 border-t max-w-xl mx-auto text-center ${
-            isDark ? "divide-white/[0.1] border-white/[0.1]" : "divide-slate-200 border-slate-200"
+            isDark ? "divide-white/[0.08] border-white/[0.08]" : "divide-slate-200/80 border-slate-200/80"
           }`}
         >
           <div className="px-3">
-            <p className={`text-2xl sm:text-3xl font-extrabold font-mono tabular-nums tracking-tight ${isDark ? "text-white" : "text-slate-950"}`}>
+            <p className={`text-2xl sm:text-3xl font-extrabold font-mono tabular-nums tracking-tight text-transparent bg-clip-text ${isDark ? "bg-gradient-to-b from-white to-blue-200" : "bg-gradient-to-b from-slate-950 to-blue-700"}`}>
               100%
             </p>
-            <p className={`text-[11px] font-medium mt-1.5 ${isDark ? "text-slate-300" : "text-slate-600"}`}>
+            <p className={`text-[11px] font-medium mt-1.5 ${isDark ? "text-slate-300/90" : "text-slate-600"}`}>
               Cloud Isolation
             </p>
           </div>
           <div className="px-3">
-            <p className={`text-2xl sm:text-3xl font-extrabold font-mono tabular-nums tracking-tight ${isDark ? "text-sky-300" : "text-blue-700"}`}>
+            <p className={`text-2xl sm:text-3xl font-extrabold font-mono tabular-nums tracking-tight text-transparent bg-clip-text ${isDark ? "bg-gradient-to-b from-sky-200 to-blue-400" : "bg-gradient-to-b from-blue-600 to-indigo-700"}`}>
               31-Day
             </p>
-            <p className={`text-[11px] font-medium mt-1.5 ${isDark ? "text-slate-300" : "text-slate-600"}`}>
+            <p className={`text-[11px] font-medium mt-1.5 ${isDark ? "text-slate-300/90" : "text-slate-600"}`}>
               High-Density Ledger
             </p>
           </div>
           <div className="px-3">
-            <p className={`text-2xl sm:text-3xl font-extrabold font-mono tabular-nums tracking-tight ${isDark ? "text-cyan-300" : "text-indigo-700"}`}>
+            <p className={`text-2xl sm:text-3xl font-extrabold font-mono tabular-nums tracking-tight text-transparent bg-clip-text ${isDark ? "bg-gradient-to-b from-cyan-200 to-indigo-300" : "bg-gradient-to-b from-indigo-600 to-sky-700"}`}>
               &lt; 2s
             </p>
-            <p className={`text-[11px] font-medium mt-1.5 ${isDark ? "text-slate-300" : "text-slate-600"}`}>
+            <p className={`text-[11px] font-medium mt-1.5 ${isDark ? "text-slate-300/90" : "text-slate-600"}`}>
               Daily Check-in Time
             </p>
           </div>
@@ -489,11 +498,11 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
       {/* 2B. REAL-LIFE MOMENTS SHOWCASE */}
       <section
         id="in-action"
-        className={`py-14 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 w-full relative z-10 border-t ${
-          isDark ? "border-white/[0.08]" : "border-slate-200"
+        className={`py-16 sm:py-22 max-w-6xl mx-auto px-4 sm:px-6 w-full relative z-10 border-t ${
+          isDark ? "border-white/[0.06]" : "border-slate-200/70"
         }`}
       >
-        <div className="text-center max-w-xl mx-auto mb-10 sm:mb-12">
+        <div className="text-center max-w-xl mx-auto mb-12">
           <p className={`text-xs font-semibold tracking-wide mb-2 ${isDark ? "text-sky-300" : "text-blue-700"}`}>
             Real Daily Routines
           </p>
@@ -505,22 +514,22 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
           >
             Made for calm, everyday focus.
           </h2>
-          <p className={`mt-2.5 text-sm ${isDark ? "text-slate-300" : "text-slate-600"}`}>
+          <p className={`mt-2.5 text-sm ${isDark ? "text-slate-300/90" : "text-slate-600"}`}>
             How builders, designers, and professionals use Gammy from morning to night.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
           {lifestyleMoments.map((item) => (
             <figure
               key={item.step}
               className="group flex flex-col"
             >
               <div
-                className={`aspect-[4/3] w-full rounded-2xl overflow-hidden border transition-all duration-300 ${
+                className={`relative aspect-[4/3] w-full rounded-2xl overflow-hidden border transition-all duration-300 ${
                   isDark
-                    ? "bg-[#0A1328] border-white/[0.1] group-hover:border-blue-400/40"
-                    : "bg-slate-200 border-slate-200/90 shadow-sm group-hover:border-blue-300"
+                    ? "bg-gradient-to-b from-[#0A1736] to-[#060D21] border-white/[0.08] shadow-xl shadow-black/25 group-hover:border-sky-400/35"
+                    : "bg-slate-100 border-slate-200/80 shadow-lg shadow-blue-900/[0.06] group-hover:border-blue-300"
                 }`}
               >
                 <img
@@ -529,15 +538,21 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t ${
+                    isDark ? "from-[#04091B]/55 via-[#04091B]/15 to-transparent" : "from-slate-950/20 to-transparent"
+                  }`}
+                />
               </div>
-              <figcaption className="mt-4 px-1">
+              <figcaption className="mt-4 px-0.5">
                 <p className={`text-xs font-mono font-medium ${isDark ? "text-sky-300" : "text-blue-700"}`}>
                   {item.step}
                 </p>
                 <h3 className={`font-home-display text-base font-semibold mt-1 ${isDark ? "text-white" : "text-slate-950"}`}>
                   {item.title}
                 </h3>
-                <p className={`text-xs sm:text-[13px] leading-relaxed mt-1 ${isDark ? "text-slate-300" : "text-slate-600"}`}>
+                <p className={`text-xs sm:text-[13px] leading-relaxed mt-1 ${isDark ? "text-slate-300/90" : "text-slate-600"}`}>
                   {item.caption}
                 </p>
               </figcaption>
@@ -568,14 +583,15 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
           </p>
         </div>
 
-        {/* Clean Glass Container */}
+        {/* Clean Gradient Glass Container */}
         <div
-          className={`rounded-2xl border p-5 sm:p-7 backdrop-blur-xl transition-all duration-300 ${
+          className={`relative rounded-3xl border p-5 sm:p-8 backdrop-blur-2xl overflow-hidden transition-all duration-300 ${
             isDark
-              ? "bg-[#060C1E]/88 border-white/[0.12] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)]"
-              : "bg-white/95 border-slate-200/90 shadow-xl shadow-slate-200/50"
+              ? "bg-gradient-to-b from-[#0C1838]/85 via-[#071128]/90 to-[#04091B]/95 border-white/[0.09] shadow-[0_28px_70px_-18px_rgba(0,0,0,0.65)]"
+              : "bg-gradient-to-b from-white via-[#F9FBFF] to-[#F0F6FF] border-blue-100/90 shadow-xl shadow-blue-900/[0.06]"
           }`}
         >
+          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-sky-400/60 to-transparent" />
           {/* Header Bar */}
           <div
             className={`flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b gap-3 ${
@@ -786,17 +802,19 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
             {benefits.map((b, i) => (
               <div
                 key={i}
-                className={`p-6 rounded-2xl border backdrop-blur-md transition-all duration-200 flex flex-col justify-between group hover:-translate-y-1 ${
+                className={`p-6 rounded-2xl border backdrop-blur-xl transition-all duration-200 flex flex-col justify-between group hover:-translate-y-1 ${
                   isDark
-                    ? "bg-[#060C1E]/80 border-white/[0.1] hover:border-blue-400/40 hover:shadow-[0_12px_32px_-8px_rgba(37,99,235,0.2)]"
-                    : "bg-white/90 border-slate-200/90 hover:bg-white hover:border-blue-300 shadow-xs"
+                    ? "bg-gradient-to-b from-[#0B1734]/75 to-[#060D21]/85 border-white/[0.08] hover:border-sky-400/35 hover:shadow-[0_14px_34px_-10px_rgba(56,189,248,0.16)]"
+                    : "bg-gradient-to-b from-white to-[#F5F9FF] border-slate-200/75 hover:border-blue-300 shadow-sm shadow-blue-900/[0.03]"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-4">
                     <div
                       className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
-                        isDark ? "bg-blue-500/15 text-sky-300 border border-blue-400/25" : "bg-blue-50 text-blue-700 border border-blue-100"
+                        isDark
+                          ? "bg-gradient-to-br from-blue-500/20 to-indigo-500/15 text-sky-300 border border-sky-400/20"
+                          : "bg-gradient-to-br from-blue-50 to-indigo-50 text-blue-700 border border-blue-100"
                       }`}
                     >
                       <LucideIcon name={b.icon} size={20} strokeWidth={2} />
@@ -843,10 +861,13 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
           </div>
 
           <div
-            className={`rounded-2xl border overflow-hidden backdrop-blur-md ${
-              isDark ? "bg-[#060C1E]/85 border-white/[0.1]" : "bg-white/95 border-slate-200 shadow-sm"
+            className={`relative rounded-3xl border overflow-hidden backdrop-blur-xl ${
+              isDark
+                ? "bg-gradient-to-b from-[#0A1634]/85 to-[#050B1D]/92 border-white/[0.08] shadow-xl shadow-black/30"
+                : "bg-gradient-to-b from-white to-[#F4F8FF] border-blue-100/90 shadow-lg shadow-blue-900/[0.05]"
             }`}
           >
+            <div aria-hidden="true" className="h-[1.5px] w-full bg-gradient-to-r from-transparent via-blue-500/50 to-transparent" />
             {/* Table Header */}
             <div
               className={`grid grid-cols-12 p-4 sm:px-6 text-xs font-semibold border-b ${
@@ -947,11 +968,11 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
                 className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
                   reviewCategory === tab.id
                     ? isDark
-                      ? "bg-blue-600 text-white font-semibold shadow-sm"
-                      : "bg-slate-950 text-white font-semibold shadow-sm"
+                      ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold shadow-sm shadow-blue-600/25"
+                      : "bg-gradient-to-r from-slate-950 to-blue-950 text-white font-semibold shadow-sm"
                     : isDark
-                    ? "bg-white/[0.05] border border-white/15 text-slate-300 hover:text-white hover:bg-white/[0.1]"
-                    : "bg-white border border-slate-200 text-slate-700 hover:text-slate-950 hover:border-slate-300"
+                    ? "bg-white/[0.04] border border-white/10 text-slate-300 hover:text-white hover:bg-white/[0.08]"
+                    : "bg-white/90 border border-slate-200/80 text-slate-700 hover:text-slate-950 hover:border-blue-200"
                 }`}
               >
                 {tab.label}
@@ -965,10 +986,10 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
           {displayedReviews.map((item, i) => (
             <div
               key={i}
-              className={`p-6 rounded-2xl border backdrop-blur-md transition-all duration-200 flex flex-col justify-between hover:-translate-y-0.5 ${
+              className={`p-6 rounded-2xl border backdrop-blur-xl transition-all duration-200 flex flex-col justify-between hover:-translate-y-0.5 ${
                 isDark
-                  ? "bg-[#060C1E]/85 border-white/[0.1] hover:border-blue-400/35 hover:shadow-[0_12px_30px_-8px_rgba(37,99,235,0.18)]"
-                  : "bg-white/95 border-slate-200 hover:border-blue-300 shadow-xs"
+                  ? "bg-gradient-to-b from-[#0B1633]/80 to-[#060C1F]/88 border-white/[0.08] hover:border-sky-400/30 hover:shadow-[0_14px_30px_-10px_rgba(37,99,235,0.18)]"
+                  : "bg-gradient-to-b from-white to-[#F6F9FF] border-slate-200/80 hover:border-blue-300 shadow-sm shadow-blue-900/[0.03]"
               }`}
             >
               <div>
@@ -1057,10 +1078,10 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch max-w-4xl mx-auto">
           {/* Card 1: Normal / Free Tier (Up to 3 Habits) */}
           <div
-            className={`p-7 sm:p-8 rounded-2xl border backdrop-blur-md transition-all duration-200 flex flex-col justify-between hover:-translate-y-1 ${
+            className={`p-7 sm:p-8 rounded-3xl border backdrop-blur-xl transition-all duration-200 flex flex-col justify-between hover:-translate-y-1 ${
               isDark
-                ? "bg-[#060C1E]/85 border-white/[0.1] hover:border-white/[0.2]"
-                : "bg-white/95 border-slate-200 hover:border-slate-300 shadow-sm"
+                ? "bg-gradient-to-b from-[#09142E]/82 to-[#050B1C]/90 border-white/[0.08] hover:border-white/[0.18]"
+                : "bg-gradient-to-b from-white to-[#F5F9FF] border-slate-200/85 hover:border-blue-200 shadow-md shadow-blue-900/[0.04]"
             }`}
           >
             <div>
@@ -1154,14 +1175,14 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
 
           {/* Card 2: Pro Lifetime (Unlimited Habits) */}
           <div
-            className={`p-7 sm:p-8 rounded-2xl border backdrop-blur-md transition-all duration-200 flex flex-col justify-between relative overflow-hidden hover:-translate-y-1 ${
+            className={`p-7 sm:p-8 rounded-3xl border backdrop-blur-xl transition-all duration-200 flex flex-col justify-between relative overflow-hidden hover:-translate-y-1 ${
               isDark
-                ? "bg-gradient-to-b from-[#0C1734]/95 via-[#091229]/95 to-[#050A18]/95 border-blue-400/40 shadow-[0_20px_60px_-10px_rgba(37,99,235,0.28)] hover:border-blue-300/60"
-                : "bg-white/95 border-blue-300 shadow-xl shadow-blue-200/40 hover:border-blue-400"
+                ? "bg-gradient-to-br from-[#112457]/95 via-[#0B173B]/95 to-[#060C22]/98 border-sky-400/35 shadow-[0_24px_65px_-12px_rgba(37,99,235,0.34)] hover:border-sky-300/55"
+                : "bg-gradient-to-br from-[#FFFFFF] via-[#F2F7FF] to-[#E5EEFF] border-blue-300/90 shadow-xl shadow-blue-500/15 hover:border-blue-400"
             }`}
           >
-            {/* Top subtle blue light beam */}
-            <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-blue-500 to-transparent" />
+            {/* Top luminous gradient beam */}
+            <div className="absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-blue-500 via-sky-300 to-indigo-500" />
 
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
@@ -1312,33 +1333,42 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
         </div>
       </section>
 
-      {/* 9. MINIMAL COSMIC FOOTER */}
+      {/* 9. CLEAN GRADIENT FOOTER */}
       <footer
         className={`py-16 sm:py-20 border-t transition-colors relative z-10 bg-transparent ${
-          isDark ? "border-white/[0.08]" : "border-slate-200"
+          isDark ? "border-white/[0.06]" : "border-slate-200/75"
         }`}
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
-          <h2
-            style={{ textWrap: "balance" }}
-            className={`font-home-display text-3xl sm:text-4xl font-bold tracking-[-0.02em] ${
-              isDark ? "text-white" : "text-slate-950"
+          <div
+            className={`rounded-3xl border px-6 sm:px-12 py-12 sm:py-16 relative overflow-hidden backdrop-blur-xl ${
+              isDark
+                ? "bg-gradient-to-br from-[#0F2152]/75 via-[#091436]/80 to-[#04091B]/90 border-white/[0.09] shadow-2xl shadow-blue-950/40"
+                : "bg-gradient-to-br from-[#F2F7FF] via-[#E8F0FF] to-[#F7FAFF] border-blue-200/70 shadow-lg shadow-blue-900/[0.05]"
             }`}
           >
-            Start your habit architecture today.
-          </h2>
-          <p className={`mt-2.5 text-xs sm:text-sm max-w-sm mx-auto ${isDark ? "text-slate-300" : "text-slate-600"}`}>
-            Track up to 3 habits completely free. Level up to unlimited whenever you are ready.
-          </p>
-
-          <div className="mt-7 flex justify-center">
-            <button
-              type="button"
-              onClick={() => onOpenAuth("signup")}
-              className="px-7 py-3 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer shadow-md bg-blue-600 hover:bg-blue-500 text-white shadow-blue-600/25 hover:shadow-blue-500/40 whitespace-nowrap"
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-sky-400/60 to-transparent" />
+            <h2
+              style={{ textWrap: "balance" }}
+              className={`font-home-display text-3xl sm:text-4xl font-bold tracking-[-0.02em] ${
+                isDark ? "text-white" : "text-slate-950"
+              }`}
             >
-              Start tracking free
-            </button>
+              Start your habit architecture today.
+            </h2>
+            <p className={`mt-2.5 text-xs sm:text-sm max-w-sm mx-auto ${isDark ? "text-slate-300/90" : "text-slate-600"}`}>
+              Track up to 3 habits completely free. Level up to unlimited whenever you are ready.
+            </p>
+
+            <div className="mt-7 flex justify-center">
+              <button
+                type="button"
+                onClick={() => onOpenAuth("signup")}
+                className="px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer shadow-lg bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 hover:from-blue-500 hover:via-indigo-500 hover:to-sky-400 text-white shadow-blue-600/30 hover:shadow-sky-500/35 whitespace-nowrap"
+              >
+                Start tracking free
+              </button>
+            </div>
           </div>
 
           <div
