@@ -48,10 +48,10 @@ export const RightPanels: React.FC<RightPanelsProps> = ({
       className="flex flex-col h-full"
     >
       {/* PANEL: Upcoming Reminders */}
-      <div className={`rounded-2xl sm:rounded-3xl p-4 sm:p-5 border transition-all duration-300 flex flex-col h-auto lg:h-[380px] justify-between ${
+      <div className={`rounded-2xl sm:rounded-3xl p-4 sm:p-5 border transition-all duration-300 flex flex-col h-auto lg:h-[380px] justify-between shadow-xl ${
         isDark 
-          ? "bg-[#1C1C1E] border-white/10 text-white shadow-sm" 
-          : "bg-white border-slate-200/60 shadow-xs"
+          ? "bg-[#141924]/95 border-white/10 text-white shadow-black/40 ring-1 ring-white/10" 
+          : "bg-white/95 border-slate-200/90 text-slate-900 shadow-slate-200/60 ring-1 ring-slate-900/5"
       }`}>
         {/* Header - iOS Reminders Style */}
         <div className="flex items-center justify-between mb-3.5 shrink-0">

@@ -382,6 +382,7 @@ export async function syncUserProfile(user: FirebaseUser, extra: Partial<UserPro
       email: user.email || existing.email || "",
       photoURL: user.photoURL || existing.photoURL || "",
       plan: existing.plan || "Free Tier",
+      theme: extra.theme || existing.theme || (localStorage.getItem("sabit_theme") as "light" | "dark") || "dark",
       timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       createdAt: existing.createdAt || now,
       updatedAt: now
@@ -454,25 +455,25 @@ export async function migrateGuestDataToUserIfNeeded(userId: string) {
 
     // 2. Also back up all existing local logs into Firestore for lifelong cloud protection
     try {
-      const rawLogs = localStorage.getItem(`sabit_user_logs_${userId}`) || localStorage.getItem(LIFELONG_LOGS_KEY);
-      if (rawLogs) {
-        const parsedLogs = JSON.parse(rawLogs);
-        if (Array.isArray(parsedLogs) && parsedLogs.length > 0) {
-          for (const l of parsedLogs) {
-            if (l.habitId && l.date) {
-              const docId = l.id || `${l.habitId}_${l.date}`;
-              const logRef = doc(db, "users", userId, "habitLogs", docId);
-              await setDoc(logRef, {
-                id: docId,
-                habitId: l.habitId,
-                date: l.date,
-                status: l.status || "completed",
-                completedAt: l.completedAt || new Date().toISOString(),
-                createdAt: l.createdAt || new Date().toISOString()
-              }, { merge: true });
-            }
+      const allLogs = getAllLocallyStoredLogs(userId);
+      if (allLogs.length > 0) {
+        for (const l of allLogs) {
+          if (l.habitId && l.date) {
+            const docId = l.id || `${l.habitId}_${l.date}`;
+            const logRef = doc(db, "users", userId, "habitLogs", docId);
+            await setDoc(logRef, {
+              id: docId,
+              habitId: l.habitId,
+              date: l.date,
+              status: l.status || "completed",
+              completedAt: l.completedAt || new Date().toISOString(),
+              createdAt: l.createdAt || new Date().toISOString()
+            }, { merge: true });
           }
         }
+        localStorage.setItem(`sabit_user_logs_${userId}`, JSON.stringify(allLogs));
+        localStorage.setItem(LIFELONG_LOGS_KEY, JSON.stringify(allLogs));
+        localStorage.setItem(LOGS_MASTER_KEY, JSON.stringify(allLogs));
       }
     } catch (err) {
       console.warn("Lifelong logs cloud migration notice:", err);
@@ -580,7 +581,7 @@ export async function fetchUserHabitsDirectly(userId: string): Promise<any[]> {
 }
 
 export async function fetchUserHabitLogsDirectly(userId: string): Promise<HabitLogDoc[]> {
-  if (!userId) return [];
+  if (!userId) return getAllLocallyStoredLogs();
   const logsList: HabitLogDoc[] = [];
 
   // Try Firestore
@@ -595,30 +596,36 @@ export async function fetchUserHabitLogsDirectly(userId: string): Promise<HabitL
             ...d.data()
           } as HabitLogDoc);
         });
-        if (logsList.length > 0) return logsList;
       }
     } catch (e) {
       console.warn("Firestore fetch logs direct notice:", e);
     }
   }
 
-  // Try Supabase fallback
-  try {
-    const supaLogs = await fetchHabitLogsFromSupabase(userId);
-    if (Array.isArray(supaLogs) && supaLogs.length > 0) {
-      return supaLogs.map((l: any) => ({
-        id: l.id || `${l.habit_id}_${l.date_str}`,
-        habitId: l.habit_id,
-        date: l.date_str,
-        status: l.status,
-        completedAt: l.updated_at
-      })) as HabitLogDoc[];
+  // Try Supabase fallback if cloud had none
+  if (logsList.length === 0) {
+    try {
+      const supaLogs = await fetchHabitLogsFromSupabase(userId);
+      if (Array.isArray(supaLogs) && supaLogs.length > 0) {
+        supaLogs.forEach((l: any) => {
+          logsList.push({
+            id: l.id || `${l.habit_id}_${l.date_str}`,
+            habitId: l.habit_id,
+            date: l.date_str,
+            status: l.status,
+            completedAt: l.updated_at
+          } as HabitLogDoc);
+        });
+      }
+    } catch (e) {
+      console.warn("Supabase fetch logs fallback notice:", e);
     }
-  } catch (e) {
-    console.warn("Supabase fetch logs fallback notice:", e);
   }
 
-  return logsList;
+  // Merge with locally stored logs to guarantee zero data loss
+  const localLogs = getAllLocallyStoredLogs(userId);
+  const merged = mergeLogs(localLogs, logsList);
+  return merged;
 }
 
 export async function addHabitToFirestore(userId: string, habitData: any) {
@@ -729,57 +736,121 @@ export async function deleteHabitFromFirestore(userId: string, habitId: string) 
 
 // ==================== HABIT LOGS SERVICES ====================
 
-const LIFELONG_LOGS_KEY = "gammy_lifelong_logs_master";
-const LIFELONG_HABITS_KEY = "gammy_lifelong_habits_master";
+export const LIFELONG_LOGS_KEY = "gammy_lifelong_logs_master";
+export const LIFELONG_HABITS_KEY = "gammy_lifelong_habits_master";
+export const LOGS_MASTER_KEY = "sabit_all_logs_master";
 
 // Helper to merge local and cloud logs without losing any past history
-function mergeLogs(existing: HabitLogDoc[], incoming: HabitLogDoc[]): HabitLogDoc[] {
+export function mergeLogs(existing: HabitLogDoc[], incoming: HabitLogDoc[]): HabitLogDoc[] {
   const map = new Map<string, HabitLogDoc>();
-  existing.forEach(l => {
-    const key = l.id || `${l.habitId}_${l.date}`;
-    map.set(key, l);
-  });
-  incoming.forEach(l => {
-    const key = l.id || `${l.habitId}_${l.date}`;
-    map.set(key, l);
-  });
+  if (Array.isArray(existing)) {
+    existing.forEach(l => {
+      if (l && l.habitId && l.date) {
+        const key = `${l.habitId}_${l.date}`;
+        map.set(key, l);
+      }
+    });
+  }
+  if (Array.isArray(incoming)) {
+    incoming.forEach(l => {
+      if (l && l.habitId && l.date) {
+        const key = `${l.habitId}_${l.date}`;
+        map.set(key, l);
+      }
+    });
+  }
+  return Array.from(map.values());
+}
+
+// Gather all locally stored logs from all possible fallback storage keys
+export function getAllLocallyStoredLogs(userId?: string): HabitLogDoc[] {
+  const map = new Map<string, HabitLogDoc>();
+  const keysToProbe = [
+    LIFELONG_LOGS_KEY,
+    LOGS_MASTER_KEY,
+    ...(userId ? [`sabit_user_logs_${userId}`] : [])
+  ];
+
+  if (typeof window !== "undefined") {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && (k.startsWith("sabit_user_logs_") || k.includes("_logs_"))) {
+          keysToProbe.push(k);
+        }
+      }
+    } catch (_) {}
+
+    keysToProbe.forEach((k) => {
+      try {
+        const raw = localStorage.getItem(k);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            parsed.forEach((l) => {
+              if (l && l.habitId && l.date) {
+                map.set(`${l.habitId}_${l.date}`, l);
+              }
+            });
+          }
+        }
+      } catch (_) {}
+    });
+  }
+
   return Array.from(map.values());
 }
 
 export function subscribeHabitLogs(userId: string, callback: (logs: HabitLogDoc[]) => void) {
   if (!userId || !isFirebaseEnabled || !db) {
-    // Return cached lifelong logs
-    try {
-      const cached = localStorage.getItem(`sabit_user_logs_${userId}`) || localStorage.getItem(LIFELONG_LOGS_KEY);
-      if (cached) callback(JSON.parse(cached));
-    } catch (_) {}
+    const cached = getAllLocallyStoredLogs(userId);
+    if (cached.length > 0) callback(cached);
     return () => {};
   }
   const logsCol = collection(db, "users", userId, "habitLogs");
 
   // Immediate direct fetch for instantaneous response
-  getDocs(logsCol).then((snapshot) => {
+  getDocs(logsCol).then(async (snapshot) => {
+    const localLogs = getAllLocallyStoredLogs(userId);
+
     if (!snapshot.empty) {
       const cloudLogs = snapshot.docs.map((d) => ({
         id: d.id,
         ...d.data()
       })) as HabitLogDoc[];
 
-      // Merge with locally stored logs to guarantee zero data loss
-      let merged = cloudLogs;
+      const merged = mergeLogs(localLogs, cloudLogs);
       try {
-        const local = localStorage.getItem(`sabit_user_logs_${userId}`) || localStorage.getItem(LIFELONG_LOGS_KEY);
-        if (local) {
-          const parsed = JSON.parse(local);
-          if (Array.isArray(parsed)) {
-            merged = mergeLogs(parsed, cloudLogs);
-          }
-        }
         localStorage.setItem(`sabit_user_logs_${userId}`, JSON.stringify(merged));
         localStorage.setItem(LIFELONG_LOGS_KEY, JSON.stringify(merged));
+        localStorage.setItem(LOGS_MASTER_KEY, JSON.stringify(merged));
       } catch (_) {}
 
+      // If local had logs not yet in cloud, upload them now
+      const cloudKeys = new Set(cloudLogs.map(c => `${c.habitId}_${c.date}`));
+      for (const l of localLogs) {
+        if (!cloudKeys.has(`${l.habitId}_${l.date}`)) {
+          const docId = l.id || `${l.habitId}_${l.date}`;
+          setDoc(doc(db, "users", userId, "habitLogs", docId), l, { merge: true }).catch(() => {});
+        }
+      }
+
       callback(merged);
+    } else {
+      // Cloud is empty for this user: if local logs exist, upload them to cloud immediately!
+      if (localLogs.length > 0) {
+        try {
+          localStorage.setItem(`sabit_user_logs_${userId}`, JSON.stringify(localLogs));
+          localStorage.setItem(LIFELONG_LOGS_KEY, JSON.stringify(localLogs));
+          localStorage.setItem(LOGS_MASTER_KEY, JSON.stringify(localLogs));
+        } catch (_) {}
+
+        for (const l of localLogs) {
+          const docId = l.id || `${l.habitId}_${l.date}`;
+          setDoc(doc(db, "users", userId, "habitLogs", docId), l, { merge: true }).catch(() => {});
+        }
+        callback(localLogs);
+      }
     }
   }).catch(err => console.warn("Direct logs fetch notice:", err));
 
@@ -791,20 +862,19 @@ export function subscribeHabitLogs(userId: string, callback: (logs: HabitLogDoc[
         ...d.data()
       })) as HabitLogDoc[];
       
-      let merged = cloudLogs;
-      try {
-        const local = localStorage.getItem(`sabit_user_logs_${userId}`) || localStorage.getItem(LIFELONG_LOGS_KEY);
-        if (local) {
-          const parsed = JSON.parse(local);
-          if (Array.isArray(parsed)) {
-            merged = mergeLogs(parsed, cloudLogs);
-          }
-        }
-        localStorage.setItem(`sabit_user_logs_${userId}`, JSON.stringify(merged));
-        localStorage.setItem(LIFELONG_LOGS_KEY, JSON.stringify(merged));
-      } catch (_) {}
+      const localLogs = getAllLocallyStoredLogs(userId);
+      const merged = mergeLogs(localLogs, cloudLogs);
 
-      callback(merged);
+      if (merged.length > 0) {
+        try {
+          localStorage.setItem(`sabit_user_logs_${userId}`, JSON.stringify(merged));
+          localStorage.setItem(LIFELONG_LOGS_KEY, JSON.stringify(merged));
+          localStorage.setItem(LOGS_MASTER_KEY, JSON.stringify(merged));
+        } catch (_) {}
+        callback(merged);
+      } else {
+        callback([]);
+      }
     },
     (error) => {
       console.warn("Habit logs snapshot listener warning:", error);

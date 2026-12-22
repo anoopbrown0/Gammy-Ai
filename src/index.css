@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -7,6 +7,14 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-serif: "Playfair Display", Georgia, Cambria, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.font-home {
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.font-home-display {
+  font-family: "Outfit", "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 /* Mobile UI 7% zoom out (scale to 93%) */
@@ -53,75 +61,35 @@
   box-shadow: 0 14px 45px -10px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08) inset !important;
 }
 
-/* Glass ambient glow balls */
-.glass-ambient-orbs {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-}
 
-.glass-orb-1 {
-  position: absolute;
-  top: -80px;
-  right: 15%;
-  width: 520px;
-  height: 520px;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, rgba(99, 102, 241, 0.08) 50%, transparent 70%);
-  filter: blur(80px);
-}
-
-.glass-orb-2 {
-  position: absolute;
-  top: 40%;
-  left: -80px;
-  width: 480px;
-  height: 480px;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.18) 0%, rgba(236, 72, 153, 0.06) 50%, transparent 70%);
-  filter: blur(85px);
-}
-
-.glass-orb-3 {
-  position: absolute;
-  bottom: 5%;
-  right: 5%;
-  width: 500px;
-  height: 500px;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.18) 0%, rgba(59, 130, 246, 0.06) 50%, transparent 70%);
-  filter: blur(90px);
-}
 
 /* High-End Architectural Grid Patterns for Clean, Attractive Surfaces */
 .bg-grid-narrow {
   background-size: 20px 20px;
   background-image: 
-    linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+    linear-gradient(to right, rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
 }
 
 .dark .bg-grid-narrow {
   background-size: 20px 20px;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
 }
 
 .bg-grid-subtle {
   background-size: 36px 36px;
   background-image: 
-    linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
 }
 
 .dark .bg-grid-subtle {
   background-size: 36px 36px;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
 }
 
 /* Apple Style Clean Glassmorphism Utility */
@@ -142,28 +110,80 @@
 }
 
 .bg-grid-dense {
-  background-size: 20px 20px;
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
   background-image: 
-    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
 }
 
 .dark .bg-grid-dense {
-  background-size: 20px 20px;
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.075) 1px, transparent 1px);
 }
 
-/* Radiant Radial Vignette Mask so grid fades gracefully outward */
+/* Radiant Radial Vignette Mask so grid fades gracefully outward while staying visible everywhere */
 .radial-fade-grid {
-  mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 95% 85% at 50% 30%, #000 65%, rgba(0, 0, 0, 0.4) 100%);
+  -webkit-mask-image: radial-gradient(ellipse 95% 85% at 50% 30%, #000 65%, rgba(0, 0, 0, 0.4) 100%);
 }
 
 .radial-fade-bottom {
   mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
   -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+}
+
+/* ==========================================================================
+   Interactive Attractive Button Hover & Drag Response
+   - When cursor moves / drags onto button: subtle upward float + smooth 1.025x zoom out
+   - Active click: silky smooth press down (scale 0.98)
+   ========================================================================== */
+button:not([disabled]):not(.cursor-not-allowed):not(.day-cell-btn):not(.no-hover-pop) {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), 
+              filter 0.2s ease, 
+              background-color 0.2s ease,
+              border-color 0.2s ease !important;
+  will-change: transform;
+}
+
+button:not([disabled]):not(.cursor-not-allowed):not(.day-cell-btn):not(.no-hover-pop):hover {
+  transform: translateY(-2px) scale(1.025);
+  filter: brightness(1.04);
+}
+
+button:not([disabled]):not(.cursor-not-allowed):not(.day-cell-btn):not(.no-hover-pop):active {
+  transform: translateY(0.5px) scale(0.98);
+}
+
+/* ==========================================================================
+   Modern Ambient Background Gradients
+   - Deep cosmic indigo-slate atmospheric gradient for Dark Mode
+   - Crisp airy sky-slate porcelain gradient for Light Mode
+   ========================================================================== */
+.bg-app-dark {
+  background-color: #070A13;
+  background-image: 
+    radial-gradient(circle at 50% -5%, rgba(59, 130, 246, 0.15) 0%, rgba(30, 27, 75, 0.25) 30%, transparent 65%),
+    radial-gradient(circle at 95% 25%, rgba(99, 102, 241, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at 5% 55%, rgba(14, 165, 233, 0.08) 0%, transparent 45%),
+    linear-gradient(180deg, #0A0E1A 0%, #080C16 45%, #05070E 100%);
+  background-attachment: fixed;
+}
+
+.bg-app-light {
+  background-color: #F8FAFC;
+  background-image: 
+    radial-gradient(circle at 50% -8%, rgba(219, 234, 254, 0.85) 0%, rgba(238, 242, 255, 0.5) 35%, transparent 70%),
+    radial-gradient(circle at 92% 20%, rgba(224, 231, 255, 0.6) 0%, transparent 45%),
+    radial-gradient(circle at 8% 50%, rgba(224, 242, 254, 0.45) 0%, transparent 50%),
+    linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 50%, #F1F5F9 100%);
+  background-attachment: fixed;
 }
 
 /* Custom Minimal Scrollbar Utilities */

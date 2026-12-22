@@ -20,6 +20,7 @@ export interface UserProfile {
   email: string;
   photoURL?: string;
   plan?: string;
+  theme?: "light" | "dark";
   timezone?: string;
   createdAt?: string;
   updatedAt?: string;

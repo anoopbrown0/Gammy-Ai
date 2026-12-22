@@ -245,8 +245,8 @@ export const Header: React.FC<HeaderProps> = ({
       id="sabit-header"
       className={`sticky top-2 z-30 flex items-center justify-between gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-2.5 sm:py-3 mb-4 sm:mb-6 rounded-2xl border backdrop-blur-xl transition-all duration-300 ${
         isDark
-          ? "bg-[#1C1C1E]/80 border-white/10 text-white shadow-lg shadow-black/20"
-          : "bg-white/80 border-slate-200/70 text-slate-900 shadow-sm shadow-slate-200/50"
+          ? "bg-[#141924]/90 border-white/10 text-white shadow-xl shadow-black/40 ring-1 ring-white/10"
+          : "bg-white/90 border-slate-200/90 text-slate-900 shadow-md shadow-slate-200/50 ring-1 ring-slate-900/5"
       }`}
     >
       {/* Left Brand Logo & Greeting */}

@@ -9,6 +9,9 @@ interface HabitModalProps {
   onDelete?: () => void; // Optional for Edit Mode
   habit?: Habit | null; // Null means "Add" mode, otherwise "Edit" mode
   isDark?: boolean;
+  isPro?: boolean;
+  habitCount?: number;
+  onOpenPayment?: () => void;
 }
 
 const AVAILABLE_ICONS = [
@@ -32,6 +35,9 @@ export const HabitModal: React.FC<HabitModalProps> = ({
   onDelete,
   habit,
   isDark = false,
+  isPro = false,
+  habitCount = 0,
+  onOpenPayment,
 }) => {
   const [name, setName] = useState("");
   const [goal, setGoal] = useState("");
@@ -82,10 +88,16 @@ export const HabitModal: React.FC<HabitModalProps> = ({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose, showDeleteConfirm]);
 
-  if (!isOpen) return null;
+  const isLimitReached = !isEditMode && !isPro && habitCount >= 3;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (isLimitReached) {
+      setError("Normal/Free users are limited to 3 habits. Upgrade to Gammy Pro for unlimited habits!");
+      if (onOpenPayment) onOpenPayment();
+      return;
+    }
+
     if (!name.trim()) {
       setError("Please enter a habit name.");
       return;
@@ -111,11 +123,19 @@ export const HabitModal: React.FC<HabitModalProps> = ({
     }
   };
 
+  if (!isOpen) return null;
+
   return (
     <div 
       id="habit-modal-overlay"
+      role="dialog"
+      aria-modal="true"
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 animate-fade-in"
-      onClick={onClose}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) {
+          onClose();
+        }
+      }}
     >
       <div 
         id="habit-modal-container"
@@ -177,24 +197,76 @@ export const HabitModal: React.FC<HabitModalProps> = ({
                   <LucideIcon name={selectedIcon} size={16} strokeWidth={2.5} />
                 </div>
                 <div>
-                  <h3 className={`text-sm font-bold tracking-tight ${isDark ? "text-slate-100" : "text-[#0F172A]"}`}>
-                    {isEditMode ? "Edit Habit Details" : "Create New Habit"}
-                  </h3>
+                  <div className="flex items-center gap-2">
+                    <h3 className={`text-sm font-bold tracking-tight ${isDark ? "text-slate-100" : "text-[#0F172A]"}`}>
+                      {isEditMode ? "Edit Habit Details" : "Create New Habit"}
+                    </h3>
+                    {!isEditMode && (
+                      isPro ? (
+                        <span className="text-[9px] font-black px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                          PRO • UNLIMITED
+                        </span>
+                      ) : (
+                        <span className={`text-[9px] font-black px-2 py-0.5 rounded-full border ${
+                          habitCount >= 3 
+                            ? "bg-rose-500/15 text-rose-400 border-rose-500/30" 
+                            : isDark ? "bg-slate-800 text-slate-300 border-slate-700" : "bg-slate-100 text-slate-700 border-slate-200"
+                        }`}>
+                          FREE • {habitCount}/3 HABITS
+                        </span>
+                      )
+                    )}
+                  </div>
                   <p className={`text-[10px] font-semibold uppercase tracking-wider ${isDark ? "text-slate-400" : "text-[#64748B]"}`}>
-                    {isEditMode ? "Modify habit parameters" : "Establish a new routine"}
+                    {isEditMode ? "Modify habit parameters" : isLimitReached ? "3 habits limit reached on Free plan" : "Establish a new routine"}
                   </p>
                 </div>
               </div>
-              <button 
+              <button
+                type="button"
                 onClick={onClose}
-                className={`h-8 w-8 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                  isDark ? "hover:bg-slate-800 text-slate-400 hover:text-slate-200" : "hover:bg-slate-50 text-slate-400 hover:text-slate-600"
+                aria-label="Close modal"
+                className={`relative z-20 h-8 w-8 rounded-full flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
+                  isDark ? "hover:bg-slate-800 text-slate-400 hover:text-slate-200" : "hover:bg-slate-100 text-slate-500 hover:text-slate-700"
                 }`}
                 title="Close dialog"
               >
                 <LucideIcon name="X" size={16} />
               </button>
             </div>
+
+            {/* Pro Upgrade Banner when 3-Habit Limit is Reached */}
+            {isLimitReached && (
+              <div className={`p-4 rounded-2xl border mb-5 shadow-sm transition-all ${
+                isDark ? "bg-gradient-to-r from-indigo-950/60 to-purple-950/40 border-indigo-500/40 text-slate-100" : "bg-gradient-to-r from-indigo-50 to-blue-50 border-indigo-200 text-slate-900"
+              }`}>
+                <div className="flex items-center justify-between mb-1.5">
+                  <div className="flex items-center gap-2">
+                    <LucideIcon name="Sparkles" size={15} className="text-indigo-400" />
+                    <span className="text-xs font-black">Habit Limit Reached ({habitCount}/3 on Free Plan)</span>
+                  </div>
+                  <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
+                    Pro Feature
+                  </span>
+                </div>
+                <p className={`text-xs leading-relaxed font-medium mb-3 ${isDark ? "text-slate-300" : "text-slate-600"}`}>
+                  Normal / Free users can add up to <strong>3 habits</strong>. Upgrade to <strong>Gammy Pro</strong> (₹299 lifetime) to add <strong>unlimited habits</strong>, lifelong cloud sync, and the 24/7 AI behavior coach!
+                </p>
+                {onOpenPayment && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onOpenPayment();
+                    }}
+                    className="w-full py-2.5 px-4 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white rounded-xl text-xs font-black shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <LucideIcon name="Zap" size={13} />
+                    <span>Get Pro for Unlimited Habits (₹299 Lifetime)</span>
+                  </button>
+                )}
+              </div>
+            )}
 
             {/* Error notification */}
             {error && (
@@ -416,14 +488,28 @@ export const HabitModal: React.FC<HabitModalProps> = ({
                   >
                     Cancel
                   </button>
-                  <button
-                    type="submit"
-                    className="px-5 py-2.5 text-white text-xs font-bold rounded-xl hover:scale-102 active:scale-98 shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
-                    style={{ backgroundColor: selectedColor }}
-                  >
-                    <LucideIcon name={isEditMode ? "Check" : "Plus"} size={13} strokeWidth={2.5} />
-                    <span>{isEditMode ? "Save Changes" : "Create Habit"}</span>
-                  </button>
+                  {isLimitReached ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClose();
+                        if (onOpenPayment) onOpenPayment();
+                      }}
+                      className="px-5 py-2.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white text-xs font-bold rounded-xl hover:scale-102 active:scale-98 shadow-md transition-all flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <LucideIcon name="Sparkles" size={13} strokeWidth={2.5} />
+                      <span>Upgrade for Unlimited (3/3 Used)</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="submit"
+                      className="px-5 py-2.5 text-white text-xs font-bold rounded-xl hover:scale-102 active:scale-98 shadow-sm transition-all flex items-center gap-1.5 cursor-pointer"
+                      style={{ backgroundColor: selectedColor }}
+                    >
+                      <LucideIcon name={isEditMode ? "Check" : "Plus"} size={13} strokeWidth={2.5} />
+                      <span>{isEditMode ? "Save Changes" : "Create Habit"}</span>
+                    </button>
+                  )}
                 </div>
               </div>
 

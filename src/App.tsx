@@ -31,7 +31,12 @@ import {
   deleteHabitFromFirestore, 
   setHabitLogStatus,
   syncUserProfile,
-  migrateGuestDataToUserIfNeeded
+  migrateGuestDataToUserIfNeeded,
+  mergeLogs,
+  getAllLocallyStoredLogs,
+  LIFELONG_LOGS_KEY,
+  LIFELONG_HABITS_KEY,
+  LOGS_MASTER_KEY
 } from "./lib/firestoreService";
 import { ensureAnonymousAuth } from "./lib/firebase";
 import { 
@@ -43,9 +48,6 @@ import { supabase } from "./supabaseClient";
 
 // Storage key constants for lifelong durability
 const HABITS_MASTER_KEY = "sabit_habits_master";
-const LOGS_MASTER_KEY = "sabit_all_logs_master";
-const LIFELONG_HABITS_KEY = "gammy_lifelong_habits_master";
-const LIFELONG_LOGS_KEY = "gammy_lifelong_logs_master";
 
 const getDateStrForDay = (dayNum: number, monthName: string, yearStr: string) => {
   const months = [
@@ -188,19 +190,27 @@ export default function App() {
         if (currentUser.uid && (!prevUserRef.current || prevUserRef.current.uid !== currentUser.uid)) {
           try {
             localStorage.setItem("sabit_last_uid", currentUser.uid);
-            const userSaved = localStorage.getItem(`sabit_user_habits_${currentUser.uid}`);
+            const userSaved = localStorage.getItem(`sabit_user_habits_${currentUser.uid}`) || localStorage.getItem(LIFELONG_HABITS_KEY);
             if (userSaved) {
               const parsed = JSON.parse(userSaved);
-              if (Array.isArray(parsed)) setRawHabits(parsed);
+              if (Array.isArray(parsed) && parsed.length > 0) setRawHabits(parsed);
             } else {
               setRawHabits(initialHabits);
             }
             const userLogs = localStorage.getItem(`sabit_user_logs_${currentUser.uid}`);
             if (userLogs) {
               const parsedLogs = JSON.parse(userLogs);
-              if (Array.isArray(parsedLogs)) setHabitLogs(parsedLogs);
+              if (Array.isArray(parsedLogs) && parsedLogs.length > 0) {
+                setHabitLogs((prev) => mergeLogs(prev, parsedLogs));
+              }
             } else {
-              setHabitLogs([]);
+              const allLocal = getAllLocallyStoredLogs(currentUser.uid);
+              if (allLocal.length > 0) {
+                setHabitLogs((prev) => mergeLogs(prev, allLocal));
+                try {
+                  localStorage.setItem(`sabit_user_logs_${currentUser.uid}`, JSON.stringify(allLocal));
+                } catch (_) {}
+              }
             }
           } catch (_) {}
         }
@@ -274,11 +284,16 @@ export default function App() {
 
       try {
         const directLogs = await fetchUserHabitLogsDirectly(currentUid);
-        if (Array.isArray(directLogs)) {
-          setHabitLogs(directLogs);
-          try {
-            localStorage.setItem(`sabit_user_logs_${currentUid}`, JSON.stringify(directLogs));
-          } catch (_) {}
+        if (Array.isArray(directLogs) && directLogs.length > 0) {
+          setHabitLogs((prev) => {
+            const merged = mergeLogs(prev, directLogs);
+            try {
+              localStorage.setItem(`sabit_user_logs_${currentUid}`, JSON.stringify(merged));
+              localStorage.setItem(LIFELONG_LOGS_KEY, JSON.stringify(merged));
+              localStorage.setItem(LOGS_MASTER_KEY, JSON.stringify(merged));
+            } catch (_) {}
+            return merged;
+          });
         }
       } catch (err) {
         console.warn("Direct logs load error:", err);
@@ -290,16 +305,22 @@ export default function App() {
           setRawHabits(cloudHabits);
           try {
             localStorage.setItem(`sabit_user_habits_${currentUid}`, JSON.stringify(cloudHabits));
+            localStorage.setItem(LIFELONG_HABITS_KEY, JSON.stringify(cloudHabits));
           } catch (_) {}
         }
       });
 
       unsubLogs = subscribeHabitLogs(currentUid, (cloudLogs) => {
-        if (Array.isArray(cloudLogs)) {
-          setHabitLogs(cloudLogs);
-          try {
-            localStorage.setItem(`sabit_user_logs_${currentUid}`, JSON.stringify(cloudLogs));
-          } catch (_) {}
+        if (Array.isArray(cloudLogs) && cloudLogs.length > 0) {
+          setHabitLogs((prev) => {
+            const merged = mergeLogs(prev, cloudLogs);
+            try {
+              localStorage.setItem(`sabit_user_logs_${currentUid}`, JSON.stringify(merged));
+              localStorage.setItem(LIFELONG_LOGS_KEY, JSON.stringify(merged));
+              localStorage.setItem(LOGS_MASTER_KEY, JSON.stringify(merged));
+            } catch (_) {}
+            return merged;
+          });
         }
       });
     })();
@@ -439,7 +460,8 @@ export default function App() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    localStorage.setItem("sabit_theme", isDark ? "dark" : "light");
+    const themeStr = isDark ? "dark" : "light";
+    localStorage.setItem("sabit_theme", themeStr);
     
     const root = document.documentElement;
     if (isDark) {
@@ -447,7 +469,12 @@ export default function App() {
     } else {
       root.classList.remove("dark");
     }
-  }, [isDark]);
+
+    // Persist theme choice into user profile in Firestore for cross-session/cross-device memory
+    if (user && user.uid) {
+      syncUserProfile(user, { theme: themeStr }).catch(() => {});
+    }
+  }, [isDark, user]);
 
   const [isAICoachOpen, setIsAICoachOpen] = useState(false);
   const [viewMode, setViewMode] = useState<"week" | "month" >("month");
@@ -523,6 +550,22 @@ export default function App() {
   const [isHabitModalOpen, setIsHabitModalOpen] = useState(false);
   const [selectedHabitForEdit, setSelectedHabitForEdit] = useState<Habit | null>(null);
 
+  // Pro Membership status (Normal users can track up to 3 habits; Pro users get unlimited habits)
+  const [isPro, setIsPro] = useState<boolean>(() => {
+    if (typeof window !== "undefined") {
+      return localStorage.getItem("gammy_is_pro") === "true";
+    }
+    return false;
+  });
+
+  useEffect(() => {
+    const handleMembershipUpdate = () => {
+      setIsPro(localStorage.getItem("gammy_is_pro") === "true");
+    };
+    window.addEventListener("gammy_membership_updated", handleMembershipUpdate);
+    return () => window.removeEventListener("gammy_membership_updated", handleMembershipUpdate);
+  }, []);
+
   const triggerToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => {
@@ -531,6 +574,11 @@ export default function App() {
   };
 
   const handleOpenAddHabit = () => {
+    if (!isPro && rawHabits.length >= 3) {
+      triggerToast("Free plan is limited to 3 habits. Upgrade to Pro for unlimited habits!");
+      setIsPaymentModalOpen(true);
+      return;
+    }
     setSelectedHabitForEdit(null);
     setIsHabitModalOpen(true);
   };
@@ -541,6 +589,13 @@ export default function App() {
   };
 
   const handleSaveHabit = async (habitData: { name: string; goal: string; color: string; iconName: string; category: "habit" | "active" | "leisure"; active?: boolean }) => {
+    if (!selectedHabitForEdit && !isPro && rawHabits.length >= 3) {
+      setIsHabitModalOpen(false);
+      triggerToast("Free plan is limited to 3 habits. Upgrade to Pro for unlimited habits!");
+      setIsPaymentModalOpen(true);
+      return;
+    }
+
     setIsHabitModalOpen(false);
     const uid = user?.uid;
 
@@ -709,13 +764,12 @@ export default function App() {
     if (!habit) return;
 
     const currentStatus = habit.days[dayIndex];
-    let nextStatus: 'completed' | 'skipped' | 'locked';
+    let nextStatus: 'completed' | 'locked';
     if (forceStatus) {
-      nextStatus = forceStatus;
+      nextStatus = forceStatus === "completed" ? "completed" : "locked";
     } else {
+      // 2 clicks toggle: Click once = marked ('completed'), click again = dismarked ('locked' / unmarked without locker)
       if (currentStatus === "completed") {
-        nextStatus = "skipped";
-      } else if (currentStatus === "skipped") {
         nextStatus = "locked";
       } else {
         nextStatus = "completed";
@@ -751,12 +805,12 @@ export default function App() {
       id: docId,
       habitId,
       date: dateStr,
-      status: nextStatus === "locked" ? null : nextStatus
+      status: nextStatus === "locked" ? null : "completed"
     };
 
     setHabitLogs((prevLogs) => {
       const filtered = prevLogs.filter((l) => !(l.habitId === habitId && l.date === dateStr));
-      if (nextStatus !== "locked") {
+      if (nextStatus === "completed") {
         filtered.push(logObj);
       }
       try {
@@ -775,17 +829,17 @@ export default function App() {
         user.uid,
         habitId,
         dateStr,
-        nextStatus === "locked" ? null : nextStatus
+        nextStatus === "locked" ? null : "completed"
       );
       await saveHabitLogToSupabase(
         user.uid,
         habitId,
         dateStr,
-        nextStatus === "locked" ? null : nextStatus
+        nextStatus === "locked" ? null : "completed"
       );
     }
 
-    triggerToast(nextStatus === "completed" ? "Habit marked completed! 🔥" : nextStatus === "skipped" ? "Habit marked skipped" : "Habit tick cleared");
+    triggerToast(nextStatus === "completed" ? "Habit marked completed! ✓" : "Habit unmarked");
   };
 
   // Clear All Ticks - resets ticks for current day
@@ -952,7 +1006,7 @@ export default function App() {
   if (!isUserLoggedIn || showLandingPage) {
     return (
       <div className={`min-h-screen font-sans antialiased relative ${
-        isDark ? "bg-[#0B0F17] text-slate-100" : "bg-[#F8FAFC] text-slate-900"
+        isDark ? "bg-app-dark text-slate-100" : "bg-app-light text-slate-900"
       }`}>
         {/* Floating Interactive Toast */}
         {toastMessage && (
@@ -1029,21 +1083,12 @@ export default function App() {
         isGlassMode ? "glass-mode" : ""
       } ${
         isDark 
-          ? isGlassMode ? "bg-[#070B14] text-slate-100" : "bg-[#000000] text-slate-100" 
-          : isGlassMode ? "bg-[#F4F6FB] text-[#1C1C1E]" : "bg-[#F2F2F7] text-[#1C1C1E]"
+          ? "bg-app-dark text-slate-100" 
+          : "bg-app-light text-slate-900"
       }`}
     >
-      {/* Dynamic ambient gradient glow orbs for high-end glass refraction */}
-      {isGlassMode && (
-        <div className="glass-ambient-orbs" aria-hidden="true">
-          <div className="glass-orb-1" />
-          <div className="glass-orb-2" />
-          <div className="glass-orb-3" />
-        </div>
-      )}
-
-      {/* Narrow Architectural Moving Grid Background reacting smoothly to mouse movement */}
-      <InteractiveGrid density="narrow" className="fixed inset-0 z-0 opacity-75 dark:opacity-35" />
+      {/* Clean Static Minimal Grid */}
+      <InteractiveGrid density="default" className="fixed inset-0 z-0 pointer-events-none" />
 
       {/* Simple White Screen Login Success Card over Blurred Dashboard */}
       {loginCelebration?.active && (
@@ -1085,12 +1130,10 @@ export default function App() {
         </div>
       )}
 
-      <div className={`min-h-screen max-w-[1600px] mx-auto transition-all duration-300 relative ${
+      <div className={`min-h-screen max-w-[1600px] mx-auto transition-all duration-300 relative z-10 bg-transparent ${
         loginCelebration?.active ? "filter blur-sm scale-[0.995] pointer-events-none select-none" : "filter-none"
       } ${
         isBeastMode ? "ring-4 ring-rose-500/80 shadow-[0_0_50px_rgba(244,63,94,0.4)]" : ""
-      } ${
-        isGlassMode ? "bg-transparent" : (isDark ? "bg-[#000000]" : "bg-[#F2F2F7]")
       }`}>
         {/* Floating Interactive Toast */}
         {toastMessage && (
@@ -1103,9 +1146,7 @@ export default function App() {
         )}
 
         {/* Master Workspace Content Area - Full Width */}
-        <main className={`flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-3.5 sm:py-5 pb-28 sm:pb-32 flex flex-col min-h-screen transition-colors duration-300 relative ${
-          isGlassMode ? "bg-transparent" : (isDark ? "bg-[#000000]" : "bg-[#F2F2F7]")
-        }`}>
+        <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-3.5 sm:py-5 pb-28 sm:pb-32 flex flex-col min-h-screen bg-transparent relative z-10">
           
           {/* Header */}
           <Header
@@ -1251,6 +1292,7 @@ export default function App() {
                   viewMode={viewMode}
                   isDark={isDark}
                   onSelectDay={setCurrentDay}
+                  isPro={isPro}
                 />
               </div>
 
@@ -1263,21 +1305,41 @@ export default function App() {
                 isDark ? "bg-slate-900 border border-slate-800" : "bg-gradient-to-r from-[#1E293B] to-[#0F172A]"
               }`}>
                 <div className="relative z-10">
-                  <span className="text-[10px] bg-blue-500/30 border border-blue-500/40 text-blue-300 font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                    Routine Studio
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2 mb-1">
+                    <span className="text-[10px] bg-blue-500/30 border border-blue-500/40 text-blue-300 font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                      Routine Studio
+                    </span>
+                    {isPro ? (
+                      <span className="text-[10px] bg-emerald-500/20 border border-emerald-500/35 text-emerald-300 font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1">
+                        <LucideIcon name="Sparkles" size={10} />
+                        <span>Gammy Pro • Unlimited Habits</span>
+                      </span>
+                    ) : (
+                      <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider border flex items-center gap-1 ${
+                        rawHabits.length >= 3 
+                          ? "bg-rose-500/25 text-rose-300 border-rose-500/40" 
+                          : "bg-slate-800 text-slate-300 border-slate-700"
+                      }`}>
+                        <span>Free Tier: {rawHabits.length}/3 Habits</span>
+                      </span>
+                    )}
+                  </div>
                   <h3 className="text-base font-bold tracking-tight mt-1">Master Habits Ledger</h3>
                   <p className="text-slate-300 text-xs mt-1 leading-relaxed max-w-xl font-medium">
-                    Analyze, configure, and refine your core actions. Create personalized micro-rewards and review individual streak rates.
+                    Analyze, configure, and refine your core actions. {isPro ? "You have unlimited habit slots." : "Normal accounts include up to 3 habits. Upgrade to Pro for unlimited."}
                   </p>
                 </div>
 
                 <button
                   onClick={handleOpenAddHabit}
-                  className="bg-gradient-to-r from-[#2563EB] to-[#7C3AED] hover:from-[#1D4ED8] hover:to-[#6D28D9] text-white text-[10px] font-bold px-5 py-2.5 rounded-xl shadow-md transition-all hover:scale-102 active:scale-98 relative z-10 flex items-center gap-1.5 self-start sm:self-center shrink-0 cursor-pointer"
+                  className={`text-white text-[10px] font-bold px-5 py-2.5 rounded-xl shadow-md transition-all hover:scale-102 active:scale-98 relative z-10 flex items-center gap-1.5 self-start sm:self-center shrink-0 cursor-pointer ${
+                    !isPro && rawHabits.length >= 3
+                      ? "bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 shadow-indigo-600/30"
+                      : "bg-gradient-to-r from-[#2563EB] to-[#7C3AED] hover:from-[#1D4ED8] hover:to-[#6D28D9]"
+                  }`}
                 >
-                  <LucideIcon name="Plus" size={13} strokeWidth={2.5} />
-                  <span>Create Custom Habit</span>
+                  <LucideIcon name={!isPro && rawHabits.length >= 3 ? "Sparkles" : "Plus"} size={13} strokeWidth={2.5} />
+                  <span>{!isPro && rawHabits.length >= 3 ? "Upgrade to Pro (3/3 Habits Used)" : "Create Custom Habit"}</span>
                 </button>
               </div>
 
@@ -1392,6 +1454,7 @@ export default function App() {
                   viewMode={viewMode}
                   isDark={isDark}
                   onSelectDay={setCurrentDay}
+                  isPro={isPro}
                 />
               </div>
 
@@ -1472,16 +1535,20 @@ export default function App() {
           user={user}
         />
 
-
-
         {/* Create/Edit Habit Modal */}
         <HabitModal
           isOpen={isHabitModalOpen}
-          onClose={() => setIsHabitModalOpen(false)}
+          onClose={() => {
+            setIsHabitModalOpen(false);
+            setSelectedHabitForEdit(null);
+          }}
           onSave={handleSaveHabit}
           onDelete={handleDeleteHabit}
           habit={selectedHabitForEdit}
           isDark={isDark}
+          isPro={isPro}
+          habitCount={rawHabits.length}
+          onOpenPayment={() => setIsPaymentModalOpen(true)}
         />
 
         {/* Configuration settings modal */}
@@ -1585,7 +1652,12 @@ export default function App() {
           userEmail={user?.email || localStorage.getItem("sabit_profile_email") || "anoopbrown0@gmail.com"}
           userName={user?.displayName || localStorage.getItem("sabit_profile_name") || "Anoop Brown"}
           onPaymentSuccess={(plan, method, txnId) => {
-            triggerToast(`Upgraded to ${plan.name}! Verification ID: ${txnId}`);
+            setIsPro(true);
+            localStorage.setItem("gammy_is_pro", "true");
+            if (user?.uid) {
+              syncUserProfile(user, { plan: "Gammy Pro" }).catch(() => {});
+            }
+            triggerToast(`🎉 Upgraded to ${plan.name}! Unlimited habits unlocked.`);
           }}
         />
 

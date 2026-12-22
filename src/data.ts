@@ -32,56 +32,6 @@ export const initialHabits: Habit[] = [
     streak: 0,
     days: [...emptyDays],
     category: "leisure"
-  },
-  {
-    id: "h4",
-    name: "Portfolio",
-    goal: "1 hr / day",
-    color: "#10B981", // Success Green
-    iconName: "Code",
-    streak: 0,
-    days: [...emptyDays],
-    category: "habit"
-  },
-  {
-    id: "h5",
-    name: "Walking",
-    goal: "10k steps",
-    color: "#F59E0B", // Warning Amber
-    iconName: "Footprints",
-    streak: 0,
-    days: [...emptyDays],
-    category: "active"
-  },
-  {
-    id: "h6",
-    name: "Water",
-    goal: "3L / day",
-    color: "#0EA5E9", // Sky Blue
-    iconName: "Droplet",
-    streak: 0,
-    days: [...emptyDays],
-    category: "habit"
-  },
-  {
-    id: "h7",
-    name: "English",
-    goal: "15 min / day",
-    color: "#7C3AED", // Violet Purple
-    iconName: "Languages",
-    streak: 0,
-    days: [...emptyDays],
-    category: "habit"
-  },
-  {
-    id: "h8",
-    name: "Savings",
-    goal: "$20 / day",
-    color: "#10B981", // Success Emerald
-    iconName: "Coins",
-    streak: 0,
-    days: [...emptyDays],
-    category: "habit"
   }
 ];
 

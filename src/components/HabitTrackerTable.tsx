@@ -17,6 +17,7 @@ interface HabitTrackerTableProps {
   viewMode: "week" | "month";
   isDark?: boolean;
   onSelectDay?: (day: number) => void;
+  isPro?: boolean;
 }
 
 const isDayChangeable = (day: number, monthName: string, yearStr: string): boolean => {
@@ -120,6 +121,7 @@ export const HabitTrackerTable: React.FC<HabitTrackerTableProps> = ({
   viewMode,
   isDark = false,
   onSelectDay,
+  isPro = false,
 }) => {
   // Ref for horizontal scrolling container and active day centering
   const scrollContainerRef = React.useRef<HTMLDivElement>(null);
@@ -198,10 +200,10 @@ export const HabitTrackerTable: React.FC<HabitTrackerTableProps> = ({
   return (
     <div 
       id="sabit-habit-tracker-container"
-      className={`rounded-2xl sm:rounded-3xl p-5 sm:p-6 border transition-all duration-300 ${
+      className={`rounded-2xl sm:rounded-3xl p-5 sm:p-6 border transition-all duration-300 shadow-xl ${
         isDark 
-          ? "bg-[#1C1C1E] border-white/10 text-white shadow-sm" 
-          : "bg-white border-slate-200/60 shadow-xs"
+          ? "bg-[#141924]/95 border-white/10 text-white shadow-black/50 ring-1 ring-white/10" 
+          : "bg-white/95 border-slate-200/90 text-slate-900 shadow-slate-200/70 ring-1 ring-slate-900/5"
       }`}
     >
       {/* Tracker Header controls */}
@@ -209,10 +211,24 @@ export const HabitTrackerTable: React.FC<HabitTrackerTableProps> = ({
         isDark ? "border-slate-800" : "border-[#E5E7EB]"
       }`}>
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <h4 className={`font-bold text-xs tracking-tight ${isDark ? "text-slate-100" : "text-[#0F172A]"}`}>
               Active Habits Ledger
             </h4>
+            {isPro ? (
+              <span className="inline-flex items-center gap-1 text-[8.5px] font-black px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                <LucideIcon name="Sparkles" size={9} />
+                <span>Pro • Unlimited Habits</span>
+              </span>
+            ) : (
+              <span className={`inline-flex items-center gap-1 text-[8.5px] font-black px-2 py-0.5 rounded-full border ${
+                habits.length >= 3 
+                  ? "bg-rose-500/15 text-rose-400 border-rose-500/30" 
+                  : isDark ? "bg-slate-800 text-slate-300 border-slate-700" : "bg-slate-100 text-slate-700 border-slate-200"
+              }`}>
+                <span>Free Tier: {habits.length}/3 Habits</span>
+              </span>
+            )}
             <span className="hidden sm:inline-flex items-center gap-1 text-[8.5px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               <span>Lifelong Cloud Sync</span>
@@ -245,7 +261,11 @@ export const HabitTrackerTable: React.FC<HabitTrackerTableProps> = ({
             <button
               id="tracker-add-habit-btn"
               onClick={onAddHabitClick}
-              className="h-8 px-3.5 bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white rounded-xl text-[10px] font-bold shadow-xs hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-1 cursor-pointer"
+              className={`h-8 px-3.5 rounded-xl text-[10px] font-semibold transition-all flex items-center gap-1 cursor-pointer shadow-sm ${
+                isDark
+                  ? "bg-white text-slate-900 hover:bg-slate-100"
+                  : "bg-slate-900 text-white hover:bg-slate-800"
+              }`}
             >
               <LucideIcon name="Plus" size={11} strokeWidth={2.5} />
               <span>Add Habit</span>
@@ -452,28 +472,27 @@ export const HabitTrackerTable: React.FC<HabitTrackerTableProps> = ({
                                 ? "cursor-pointer" 
                                 : "cursor-not-allowed"
                             }`}
-                            title={`${fullDateStr} - ${status.toUpperCase()}${isToday ? " (Today - Click to toggle)" : isPast ? " (Past date - Locked)" : " (Future date - Locked)"}`}
+                            title={`${fullDateStr} - ${status === "completed" ? "COMPLETED" : "UNMARKED"}${isToday ? " (Today - Click to toggle)" : canChange ? " (Click to toggle)" : " (Future date)"}`}
                           >
-                            {/* Inner Circle Indicator */}
+                            {/* Inner Circle Indicator (Without locker icon) */}
                             <div
                               className={`h-5 w-5 rounded-full flex items-center justify-center transition-all duration-150 ${
                                 status === "completed"
                                   ? "opacity-100 shadow-sm border-0"
-                                  : "opacity-70 border-[0.75px]"
+                                  : isDark
+                                  ? "opacity-70 border-[0.75px] border-slate-750 bg-slate-900/60"
+                                  : "opacity-70 border-[0.75px] border-slate-300 bg-white/70"
                               } ${
                                 !canChange ? "" : "hover:scale-115 active:scale-90"
                               }`}
                               style={{
                                 backgroundColor: status === "completed" ? habit.color : undefined,
-                                borderColor: status === "skipped" ? habit.color : (isDark ? "rgba(148, 163, 184, 0.35)" : "rgba(100, 116, 139, 0.4)"),
                               }}
                             >
                               {status === "completed" ? (
                                 <span className="text-[10px] font-black font-sans text-white drop-shadow-xs">✓</span>
-                              ) : status === "skipped" ? (
-                                <span className="text-[9px] font-black" style={{ color: habit.color }}>•</span>
                               ) : (
-                                <LucideIcon name="Lock" size={7.5} strokeWidth={1.5} className={isDark ? "text-slate-600" : "text-slate-400"} />
+                                <span className="w-1.5 h-1.5 rounded-full transition-opacity opacity-0 group-hover/indicator:opacity-40" style={{ backgroundColor: habit.color }} />
                               )}
                             </div>
 
@@ -678,35 +697,30 @@ export const HabitTrackerTable: React.FC<HabitTrackerTableProps> = ({
                             }
                           }}
                           disabled={!canChange}
-                          className={`flex items-center justify-center p-1.5 rounded-full select-none focus:outline-none ${
+                          className={`day-cell-btn flex items-center justify-center p-1.5 rounded-full select-none focus:outline-none ${
                             !canChange 
                               ? "cursor-not-allowed grayscale-[20%]" 
                               : "transition-transform active:scale-90 cursor-pointer hover:scale-105"
                           }`}
                           style={{ minWidth: "44px", minHeight: "44px" }}
-                          title={canChange ? `Day ${dayNum} - Tap to log today` : `Day ${dayNum} - Locked`}
+                          title={canChange ? `Day ${dayNum} - ${status === "completed" ? "Completed" : "Tap to toggle"}` : `Day ${dayNum}`}
                         >
                           <div
                             className={`h-6.5 w-6.5 rounded-full flex items-center justify-center transition-all duration-150 text-[10px] ${
                               status === "completed"
                                 ? "opacity-100 text-white border-0 shadow-md scale-105"
-                                : status === "skipped"
-                                ? "opacity-70 bg-transparent border-[0.75px] border-dashed"
                                 : isDark 
-                                  ? "opacity-70 bg-slate-950 border-[0.75px] border-slate-800 text-slate-850" 
+                                  ? "opacity-70 bg-slate-950 border-[0.75px] border-slate-800 text-slate-400" 
                                   : "opacity-70 bg-slate-50 border-[0.75px] border-slate-300 text-slate-400"
                             }`}
                             style={{
                               backgroundColor: status === "completed" ? habit.color : undefined,
-                              borderColor: status === "skipped" ? habit.color : undefined,
                             }}
                           >
                             {status === "completed" ? (
                               <span className="font-black drop-shadow-xs">✓</span>
-                            ) : status === "skipped" ? (
-                              <span className="font-bold" style={{ color: habit.color }}>•</span>
                             ) : (
-                              <LucideIcon name="Lock" size={8} strokeWidth={1.5} className={isDark ? "text-slate-800" : "text-slate-400/80"} />
+                              <span className="w-1.5 h-1.5 rounded-full opacity-0" />
                             )}
                           </div>
                         </button>

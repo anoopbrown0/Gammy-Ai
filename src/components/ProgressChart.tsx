@@ -265,10 +265,10 @@ export const ProgressChart: React.FC<ProgressChartProps> = ({
   return (
     <div 
       id="sabit-progress-chart-card"
-      className={`rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 border transition-all duration-300 flex flex-col h-auto sm:h-[380px] min-h-[260px] relative overflow-hidden ${
+      className={`rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 border transition-all duration-300 flex flex-col h-auto sm:h-[380px] min-h-[260px] relative overflow-hidden shadow-xl ${
         isDark 
-          ? "bg-[#1C1C1E] border-white/10 text-white shadow-sm" 
-          : "bg-white border-slate-200/60 text-slate-900 shadow-xs"
+          ? "bg-[#141924]/95 border-white/10 text-white shadow-black/40 ring-1 ring-white/10" 
+          : "bg-white/95 border-slate-200/90 text-slate-900 shadow-slate-200/60 ring-1 ring-slate-900/5"
       }`}
     >
       {/* Chart Header */}

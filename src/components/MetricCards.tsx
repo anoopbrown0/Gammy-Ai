@@ -349,10 +349,10 @@ const MOTIVATIONAL_SLIDES = [
     );
   };
 
-  // iOS Grouped Card theme classes
+  // Clean minimal card surface styling
   const cardBgClass = isDark
-    ? "bg-[#1C1C1E] hover:bg-[#2C2C2E] border-white/10 shadow-sm text-white"
-    : "bg-white hover:bg-slate-50/80 border-slate-200/60 shadow-xs text-slate-900";
+    ? "bg-[#131823] border border-slate-800 shadow-sm text-slate-100 transition-colors"
+    : "bg-white border border-slate-200 shadow-sm text-slate-900 transition-colors";
 
   // Default slide image for Motivation Frame
   const DEFAULT_MOTIVATION_IMAGE = "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1200&q=80";
@@ -497,10 +497,10 @@ const MOTIVATIONAL_SLIDES = [
         <div 
           onMouseEnter={() => setIsSlideshowPaused(true)}
           onMouseLeave={() => setIsSlideshowPaused(false)}
-          className={`col-span-2 sm:col-span-2 rounded-2xl border transition-all duration-300 min-h-[140px] sm:h-[160px] relative overflow-hidden group/media cursor-pointer ${
+          className={`col-span-2 sm:col-span-2 rounded-2xl border transition-all duration-300 min-h-[140px] sm:h-[160px] relative overflow-hidden group/media cursor-pointer hover:-translate-y-0.5 ${
             isDark 
-              ? "bg-slate-900 border-slate-800/90 shadow-md" 
-              : "bg-white border-slate-200 shadow-md"
+              ? "bg-[#141924]/95 border-white/10 shadow-lg shadow-black/35 ring-1 ring-white/10" 
+              : "bg-white/95 border-slate-200/90 shadow-md shadow-slate-200/50 ring-1 ring-slate-900/5"
           }`}
         >
           {/* Settings / Customize button */}
