@@ -364,7 +364,7 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
       </header>
 
       {/* 2. HERO SECTION */}
-      <section className="relative pt-20 sm:pt-28 pb-16 sm:pb-24 max-w-5xl mx-auto px-4 sm:px-6 text-center z-10">
+      <section className="relative pt-14 sm:pt-18 pb-10 sm:pb-12 max-w-5xl mx-auto px-4 sm:px-6 text-center z-10">
         {/* Soft Ambient Gradient Halo */}
         <div
           aria-hidden="true"
@@ -390,7 +390,7 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
         <div className="max-w-3xl mx-auto">
           <h1
             style={{ textWrap: "balance" }}
-            className={`font-home-display text-5xl sm:text-6xl md:text-7xl font-normal tracking-[-0.03em] leading-[1.04] ${
+            className={`font-home-display text-5xl sm:text-6xl md:text-7xl font-semibold tracking-[-0.03em] leading-[1.04] ${
               isDark ? "text-white" : "text-slate-950"
             }`}
           >
@@ -464,8 +464,8 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
 
         {/* Key Metrics Three-Column Clean Strip */}
         <div
-          className={`grid grid-cols-3 divide-x mt-14 pt-8 border-t max-w-xl mx-auto text-center ${
-            isDark ? "divide-white/[0.08] border-white/[0.08]" : "divide-slate-200/80 border-slate-200/80"
+          className={`grid grid-cols-3 divide-x mt-10 pt-6 max-w-xl mx-auto text-center ${
+            isDark ? "divide-white/[0.08]" : "divide-slate-200/80"
           }`}
         >
           <div className="px-3">
@@ -498,11 +498,9 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
       {/* 2B. REAL-LIFE MOMENTS SHOWCASE */}
       <section
         id="in-action"
-        className={`py-16 sm:py-22 max-w-6xl mx-auto px-4 sm:px-6 w-full relative z-10 border-t ${
-          isDark ? "border-white/[0.06]" : "border-slate-200/70"
-        }`}
+        className="py-10 sm:py-12 max-w-6xl mx-auto px-4 sm:px-6 w-full relative z-10"
       >
-        <div className="text-center max-w-xl mx-auto mb-12">
+        <div className="text-center max-w-xl mx-auto mb-8">
           <p className={`text-xs font-semibold tracking-wide mb-2 ${isDark ? "text-sky-300" : "text-blue-700"}`}>
             Real Daily Routines
           </p>
@@ -564,11 +562,9 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
       {/* 3. INTERACTIVE DEMO SHOWCASE */}
       <section
         id="demo"
-        className={`py-16 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6 w-full relative z-10 border-t ${
-          isDark ? "border-white/[0.08]" : "border-slate-200"
-        }`}
+        className="py-10 sm:py-12 max-w-5xl mx-auto px-4 sm:px-6 w-full relative z-10"
       >
-        <div className="text-center mb-10">
+        <div className="text-center mb-8">
           <p className={`text-xs font-semibold tracking-wide mb-2 ${isDark ? "text-sky-300" : "text-blue-700"}`}>
             Live Matrix Preview
           </p>
@@ -778,12 +774,10 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
       {/* 4. CAPABILITIES BENTO GRID */}
       <section
         id="benefits"
-        className={`py-16 sm:py-24 border-t transition-colors relative z-10 bg-transparent ${
-          isDark ? "border-white/[0.08]" : "border-slate-200"
-        }`}
+        className="py-10 sm:py-12 transition-colors relative z-10 bg-transparent"
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="text-center max-w-xl mx-auto mb-14">
+          <div className="text-center max-w-xl mx-auto mb-8">
             <p className={`text-xs font-semibold tracking-wide mb-2 ${isDark ? "text-sky-300" : "text-blue-700"}`}>
               Core Architecture
             </p>
@@ -840,12 +834,10 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
       {/* 5. COMPARISON SECTION: FREE TIER (3 HABITS) VS GAMMY PRO (UNLIMITED) */}
       <section
         id="comparison"
-        className={`py-16 sm:py-24 border-t transition-colors relative z-10 bg-transparent ${
-          isDark ? "border-white/[0.08]" : "border-slate-200"
-        }`}
+        className="py-10 sm:py-12 transition-colors relative z-10 bg-transparent"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-12">
+          <div className="text-center mb-8">
             <p className={`text-xs font-semibold tracking-wide mb-2 ${isDark ? "text-sky-300" : "text-blue-700"}`}>
               Transparent Comparison
             </p>
@@ -933,11 +925,9 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
       {/* 6. REVIEWS & TESTIMONIALS (3 Initial + Expand Option) */}
       <section
         id="reviews"
-        className={`py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 w-full relative z-10 border-t ${
-          isDark ? "border-white/[0.08]" : "border-slate-200"
-        }`}
+        className="py-10 sm:py-12 max-w-6xl mx-auto px-4 sm:px-6 w-full relative z-10"
       >
-        <div className="text-center max-w-xl mx-auto mb-10">
+        <div className="text-center max-w-xl mx-auto mb-8">
           <p className={`text-xs font-medium mb-2.5 flex items-center justify-center gap-2 ${isDark ? "text-sky-300" : "text-blue-700"}`}>
             <span>★ 4.96 / 5.0</span>
             <span aria-hidden="true" className="opacity-40">·</span>
@@ -1056,11 +1046,9 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
       {/* 7. PRICING SECTION: MODERN CLEAN DUAL-CARD (FREE 3 HABITS VS PRO UNLIMITED) */}
       <section
         id="pricing"
-        className={`py-16 sm:py-24 max-w-5xl mx-auto px-4 sm:px-6 w-full relative z-10 border-t ${
-          isDark ? "border-white/[0.08]" : "border-slate-200"
-        }`}
+        className="py-10 sm:py-12 max-w-5xl mx-auto px-4 sm:px-6 w-full relative z-10"
       >
-        <div className="text-center max-w-xl mx-auto mb-12">
+        <div className="text-center max-w-xl mx-auto mb-8">
           <p className={`text-xs font-semibold tracking-wide mb-2 ${isDark ? "text-sky-300" : "text-blue-700"}`}>
             Membership Pricing
           </p>
@@ -1277,12 +1265,10 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
       {/* 8. FREQUENTLY ASKED QUESTIONS */}
       <section
         id="faq"
-        className={`pt-16 sm:pt-24 pb-10 sm:pb-14 border-t transition-colors relative z-20 bg-transparent ${
-          isDark ? "border-white/[0.08]" : "border-slate-200"
-        }`}
+        className="pt-10 sm:pt-12 pb-10 sm:pb-14 transition-colors relative z-20 bg-transparent"
       >
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-12">
+          <div className="text-center mb-8">
             <p className={`text-xs font-semibold tracking-wide mb-2 ${isDark ? "text-sky-300" : "text-blue-700"}`}>
               Support & Clarity
             </p>
@@ -1334,11 +1320,11 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
       </section>
 
       {/* 9. INVERTED SEMI-ELLIPSE GRADIENT GLASS FOOTER */}
-      <footer className="relative z-10 overflow-x-clip overflow-y-visible pt-16 sm:pt-20 pb-10 sm:pb-12 bg-transparent">
+      <footer className="relative z-10 overflow-x-clip overflow-y-visible pt-10 sm:pt-12 pb-8 sm:pb-10 bg-transparent">
         {/* Ambient soft glow fading seamlessly upward behind the curved dome (unclipped vertically) */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute left-1/2 -translate-x-1/2 top-4 sm:top-6 w-[88%] max-w-4xl h-40 rounded-full blur-3xl ${
+          className={`pointer-events-none absolute left-1/2 -translate-x-1/2 top-2 sm:top-4 w-[86%] max-w-4xl h-36 rounded-full blur-3xl ${
             isDark
               ? "bg-gradient-to-r from-sky-200/25 via-white/25 to-indigo-200/25"
               : "bg-gradient-to-r from-blue-900/18 via-indigo-950/22 to-sky-900/18"
@@ -1348,7 +1334,7 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
         {/* Rising Semi-Ellipse Gradient Glass Dome (opposite color of active theme) */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute left-1/2 -translate-x-1/2 top-6 sm:top-8 bottom-0 w-[168%] sm:w-[142%] max-w-[2050px] rounded-t-[100%] backdrop-blur-2xl overflow-hidden transition-colors duration-500 ${
+          className={`pointer-events-none absolute left-1/2 -translate-x-1/2 top-2 sm:top-4 bottom-0 w-[168%] sm:w-[142%] max-w-[2050px] rounded-t-[100%] backdrop-blur-2xl overflow-hidden transition-colors duration-500 ${
             isDark
               ? "bg-gradient-to-b from-white/95 via-sky-50/95 to-blue-100/95 shadow-[0_-20px_70px_-20px_rgba(224,242,254,0.28),inset_0_1px_0_rgba(255,255,255,1)]"
               : "bg-gradient-to-b from-[#0E1E4A]/95 via-[#07112B]/98 to-[#030714] shadow-[0_-20px_70px_-20px_rgba(7,17,43,0.35),inset_0_1px_0_rgba(255,255,255,0.16)]"
@@ -1356,7 +1342,7 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
         >
           {/* Soft internal vertical sheen following the dome curve */}
           <div
-            className={`absolute inset-x-0 top-0 h-28 ${
+            className={`absolute inset-x-0 top-0 h-24 ${
               isDark
                 ? "bg-gradient-to-b from-white/90 via-sky-100/35 to-transparent"
                 : "bg-gradient-to-b from-sky-300/[0.12] via-blue-400/[0.05] to-transparent"
@@ -1366,7 +1352,7 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
 
         {/* Footer Content Placed Directly on Top of the Semi-Ellipse */}
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
-          <div className="pt-8 sm:pt-12 pb-10 sm:pb-12">
+          <div className="pt-8 sm:pt-12 pb-8 sm:pb-10">
             <h2
               style={{ textWrap: "balance" }}
               className={`font-home-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.025em] leading-[1.08] ${
@@ -1376,18 +1362,18 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
               Start your habit architecture today.
             </h2>
             <p
-              className={`mt-3.5 text-sm sm:text-base max-w-md mx-auto leading-relaxed ${
+              className={`mt-3 text-sm sm:text-base max-w-md mx-auto leading-relaxed ${
                 isDark ? "text-slate-700" : "text-slate-300"
               }`}
             >
               Track up to 3 habits completely free. Level up to unlimited whenever you are ready.
             </p>
 
-            <div className="mt-7 flex justify-center">
+            <div className="mt-6 flex justify-center">
               <button
                 type="button"
                 onClick={() => onOpenAuth("signup")}
-                className={`px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer shadow-lg whitespace-nowrap ${
+                className={`px-7 py-3 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer shadow-lg whitespace-nowrap ${
                   isDark
                     ? "bg-gradient-to-r from-slate-950 via-blue-950 to-indigo-950 hover:from-blue-900 hover:via-indigo-900 hover:to-slate-900 text-white shadow-slate-900/25"
                     : "bg-gradient-to-r from-blue-500 via-indigo-500 to-sky-400 hover:from-blue-400 hover:via-indigo-400 hover:to-sky-300 text-white shadow-sky-500/25"
@@ -1399,8 +1385,8 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
           </div>
 
           <div
-            className={`mt-4 pt-6 border-t flex flex-col sm:flex-row items-center justify-between text-xs gap-3 ${
-              isDark ? "border-slate-900/[0.12] text-slate-700" : "border-white/[0.14] text-slate-300"
+            className={`mt-2 pt-5 flex flex-col sm:flex-row items-center justify-between text-xs gap-3 ${
+              isDark ? "text-slate-700" : "text-slate-300"
             }`}
           >
             <div className="flex items-center gap-2">
