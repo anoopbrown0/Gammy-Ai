@@ -390,13 +390,13 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
         <div className="max-w-3xl mx-auto">
           <h1
             style={{ textWrap: "balance" }}
-            className={`font-home-display text-5xl sm:text-6xl md:text-7xl font-bold tracking-[-0.03em] leading-[1.04] ${
+            className={`font-home-display text-5xl sm:text-6xl md:text-7xl font-normal tracking-[-0.03em] leading-[1.04] ${
               isDark ? "text-white" : "text-slate-950"
             }`}
           >
             Build habits that{" "}
             <span
-              className={`text-transparent bg-clip-text ${
+              className={`font-bold text-transparent bg-clip-text ${
                 isDark
                   ? "bg-gradient-to-r from-sky-300 via-blue-300 to-indigo-300"
                   : "bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-600"
@@ -1333,21 +1333,57 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
         </div>
       </section>
 
-      {/* 9. CLEAN GRADIENT FOOTER */}
-      <footer
-        className={`py-16 sm:py-20 border-t transition-colors relative z-10 bg-transparent ${
-          isDark ? "border-white/[0.06]" : "border-slate-200/75"
-        }`}
-      >
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+      {/* 9. CLEAN SEMI-ELLIPSE GRADIENT GLASS FOOTER */}
+      <footer className="relative z-10 overflow-hidden pt-24 sm:pt-32 pb-10 sm:pb-12 bg-transparent">
+        {/* Ambient soft glow radiating behind the semi-ellipse crest */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute left-1/2 -translate-x-1/2 top-10 sm:top-14 w-[92%] max-w-4xl h-44 rounded-full blur-3xl ${
+            isDark
+              ? "bg-gradient-to-r from-sky-300/[0.12] via-blue-200/[0.16] to-indigo-300/[0.12]"
+              : "bg-gradient-to-r from-blue-300/35 via-sky-200/45 to-indigo-200/35"
+          }`}
+        />
+
+        {/* Rising Semi-Ellipse Gradient Glass Dome (clean & minimal across both themes) */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute left-1/2 -translate-x-1/2 top-10 sm:top-12 w-[165%] sm:w-[140%] max-w-[2000px] h-[125%] rounded-t-[100%] border-t backdrop-blur-2xl overflow-hidden transition-colors duration-500 ${
+            isDark
+              ? "bg-gradient-to-b from-white/[0.14] via-sky-100/[0.07] to-blue-200/[0.03] border-white/30 shadow-[0_-24px_90px_-16px_rgba(186,230,253,0.20),inset_0_1px_0_rgba(255,255,255,0.32)]"
+              : "bg-gradient-to-b from-white/85 via-sky-50/75 to-blue-100/55 border-white/95 shadow-[0_-24px_80px_-18px_rgba(37,99,235,0.16),inset_0_1px_0_rgba(255,255,255,1)]"
+          }`}
+        >
+          {/* Specular gradient crest highlight following the arc */}
           <div
-            className={`rounded-3xl border px-6 sm:px-12 py-12 sm:py-16 relative overflow-hidden backdrop-blur-xl ${
+            className={`absolute inset-x-0 top-0 h-28 ${
               isDark
-                ? "bg-gradient-to-br from-[#0F2152]/75 via-[#091436]/80 to-[#04091B]/90 border-white/[0.09] shadow-2xl shadow-blue-950/40"
-                : "bg-gradient-to-br from-[#F2F7FF] via-[#E8F0FF] to-[#F7FAFF] border-blue-200/70 shadow-lg shadow-blue-900/[0.05]"
+                ? "bg-gradient-to-b from-white/[0.12] via-sky-200/[0.05] to-transparent"
+                : "bg-gradient-to-b from-white/90 via-sky-100/35 to-transparent"
+            }`}
+          />
+          <div
+            className={`absolute left-1/2 -translate-x-1/2 top-0 w-3/4 h-[1px] bg-gradient-to-r from-transparent to-transparent ${
+              isDark ? "via-white/60" : "via-sky-300/80"
+            }`}
+          />
+        </div>
+
+        {/* Footer Card & Content Layered on Top of the Semi-Ellipse */}
+        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
+          <div
+            className={`rounded-3xl border px-6 sm:px-12 py-12 sm:py-16 relative overflow-hidden backdrop-blur-2xl transition-colors duration-500 ${
+              isDark
+                ? "bg-gradient-to-b from-white/[0.11] via-[#0B1738]/60 to-[#060E26]/75 border-white/20 shadow-[0_24px_60px_-18px_rgba(2,6,23,0.75),inset_0_1px_0_rgba(255,255,255,0.22)]"
+                : "bg-gradient-to-b from-white/85 via-white/68 to-blue-50/55 border-white/90 shadow-[0_24px_60px_-20px_rgba(37,99,235,0.16),inset_0_1px_0_rgba(255,255,255,0.95)]"
             }`}
           >
-            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-sky-400/60 to-transparent" />
+            <div
+              aria-hidden="true"
+              className={`absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent to-transparent ${
+                isDark ? "via-sky-200/70" : "via-sky-400/65"
+              }`}
+            />
             <h2
               style={{ textWrap: "balance" }}
               className={`font-home-display text-3xl sm:text-4xl font-bold tracking-[-0.02em] ${
@@ -1356,7 +1392,7 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
             >
               Start your habit architecture today.
             </h2>
-            <p className={`mt-2.5 text-xs sm:text-sm max-w-sm mx-auto ${isDark ? "text-slate-300/90" : "text-slate-600"}`}>
+            <p className={`mt-2.5 text-xs sm:text-sm max-w-sm mx-auto ${isDark ? "text-slate-200/90" : "text-slate-600"}`}>
               Track up to 3 habits completely free. Level up to unlimited whenever you are ready.
             </p>
 
@@ -1372,8 +1408,8 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
           </div>
 
           <div
-            className={`mt-14 pt-6 border-t flex flex-col sm:flex-row items-center justify-between text-xs gap-3 ${
-              isDark ? "border-white/[0.08] text-slate-300" : "border-slate-200 text-slate-600"
+            className={`mt-12 pt-6 border-t flex flex-col sm:flex-row items-center justify-between text-xs gap-3 ${
+              isDark ? "border-white/[0.14] text-slate-200/85" : "border-slate-900/[0.08] text-slate-600"
             }`}
           >
             <div className="flex items-center gap-2">
