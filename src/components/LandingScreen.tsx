@@ -1277,7 +1277,7 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
       {/* 8. FREQUENTLY ASKED QUESTIONS */}
       <section
         id="faq"
-        className={`py-16 sm:py-24 border-t transition-colors relative z-10 bg-transparent ${
+        className={`pt-16 sm:pt-24 pb-10 sm:pb-14 border-t transition-colors relative z-20 bg-transparent ${
           isDark ? "border-white/[0.08]" : "border-slate-200"
         }`}
       >
@@ -1333,66 +1333,53 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
         </div>
       </section>
 
-      {/* 9. CLEAN SEMI-ELLIPSE GRADIENT GLASS FOOTER */}
-      <footer className="relative z-10 overflow-hidden pt-24 sm:pt-32 pb-10 sm:pb-12 bg-transparent">
-        {/* Ambient soft glow radiating behind the semi-ellipse crest */}
+      {/* 9. INVERTED SEMI-ELLIPSE GRADIENT GLASS FOOTER */}
+      <footer className="relative z-10 overflow-x-clip overflow-y-visible pt-16 sm:pt-20 pb-10 sm:pb-12 bg-transparent">
+        {/* Ambient soft glow fading seamlessly upward behind the curved dome (unclipped vertically) */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute left-1/2 -translate-x-1/2 top-10 sm:top-14 w-[92%] max-w-4xl h-44 rounded-full blur-3xl ${
+          className={`pointer-events-none absolute left-1/2 -translate-x-1/2 top-4 sm:top-6 w-[88%] max-w-4xl h-40 rounded-full blur-3xl ${
             isDark
-              ? "bg-gradient-to-r from-sky-300/[0.12] via-blue-200/[0.16] to-indigo-300/[0.12]"
-              : "bg-gradient-to-r from-blue-300/35 via-sky-200/45 to-indigo-200/35"
+              ? "bg-gradient-to-r from-sky-200/25 via-white/25 to-indigo-200/25"
+              : "bg-gradient-to-r from-blue-900/18 via-indigo-950/22 to-sky-900/18"
           }`}
         />
 
-        {/* Rising Semi-Ellipse Gradient Glass Dome (clean & minimal across both themes) */}
+        {/* Rising Semi-Ellipse Gradient Glass Dome (opposite color of active theme) */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute left-1/2 -translate-x-1/2 top-10 sm:top-12 w-[165%] sm:w-[140%] max-w-[2000px] h-[125%] rounded-t-[100%] border-t backdrop-blur-2xl overflow-hidden transition-colors duration-500 ${
+          className={`pointer-events-none absolute left-1/2 -translate-x-1/2 top-6 sm:top-8 bottom-0 w-[168%] sm:w-[142%] max-w-[2050px] rounded-t-[100%] backdrop-blur-2xl overflow-hidden transition-colors duration-500 ${
             isDark
-              ? "bg-gradient-to-b from-white/[0.14] via-sky-100/[0.07] to-blue-200/[0.03] border-white/30 shadow-[0_-24px_90px_-16px_rgba(186,230,253,0.20),inset_0_1px_0_rgba(255,255,255,0.32)]"
-              : "bg-gradient-to-b from-white/85 via-sky-50/75 to-blue-100/55 border-white/95 shadow-[0_-24px_80px_-18px_rgba(37,99,235,0.16),inset_0_1px_0_rgba(255,255,255,1)]"
+              ? "bg-gradient-to-b from-white/95 via-sky-50/95 to-blue-100/95 shadow-[0_-20px_70px_-20px_rgba(224,242,254,0.28),inset_0_1px_0_rgba(255,255,255,1)]"
+              : "bg-gradient-to-b from-[#0E1E4A]/95 via-[#07112B]/98 to-[#030714] shadow-[0_-20px_70px_-20px_rgba(7,17,43,0.35),inset_0_1px_0_rgba(255,255,255,0.16)]"
           }`}
         >
-          {/* Specular gradient crest highlight following the arc */}
+          {/* Soft internal vertical sheen following the dome curve */}
           <div
             className={`absolute inset-x-0 top-0 h-28 ${
               isDark
-                ? "bg-gradient-to-b from-white/[0.12] via-sky-200/[0.05] to-transparent"
-                : "bg-gradient-to-b from-white/90 via-sky-100/35 to-transparent"
-            }`}
-          />
-          <div
-            className={`absolute left-1/2 -translate-x-1/2 top-0 w-3/4 h-[1px] bg-gradient-to-r from-transparent to-transparent ${
-              isDark ? "via-white/60" : "via-sky-300/80"
+                ? "bg-gradient-to-b from-white/90 via-sky-100/35 to-transparent"
+                : "bg-gradient-to-b from-sky-300/[0.12] via-blue-400/[0.05] to-transparent"
             }`}
           />
         </div>
 
-        {/* Footer Card & Content Layered on Top of the Semi-Ellipse */}
+        {/* Footer Content Placed Directly on Top of the Semi-Ellipse */}
         <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
-          <div
-            className={`rounded-3xl border px-6 sm:px-12 py-12 sm:py-16 relative overflow-hidden backdrop-blur-2xl transition-colors duration-500 ${
-              isDark
-                ? "bg-gradient-to-b from-white/[0.11] via-[#0B1738]/60 to-[#060E26]/75 border-white/20 shadow-[0_24px_60px_-18px_rgba(2,6,23,0.75),inset_0_1px_0_rgba(255,255,255,0.22)]"
-                : "bg-gradient-to-b from-white/85 via-white/68 to-blue-50/55 border-white/90 shadow-[0_24px_60px_-20px_rgba(37,99,235,0.16),inset_0_1px_0_rgba(255,255,255,0.95)]"
-            }`}
-          >
-            <div
-              aria-hidden="true"
-              className={`absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent to-transparent ${
-                isDark ? "via-sky-200/70" : "via-sky-400/65"
-              }`}
-            />
+          <div className="pt-8 sm:pt-12 pb-10 sm:pb-12">
             <h2
               style={{ textWrap: "balance" }}
-              className={`font-home-display text-3xl sm:text-4xl font-bold tracking-[-0.02em] ${
-                isDark ? "text-white" : "text-slate-950"
+              className={`font-home-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.025em] leading-[1.08] ${
+                isDark ? "text-slate-950" : "text-white"
               }`}
             >
               Start your habit architecture today.
             </h2>
-            <p className={`mt-2.5 text-xs sm:text-sm max-w-sm mx-auto ${isDark ? "text-slate-200/90" : "text-slate-600"}`}>
+            <p
+              className={`mt-3.5 text-sm sm:text-base max-w-md mx-auto leading-relaxed ${
+                isDark ? "text-slate-700" : "text-slate-300"
+              }`}
+            >
               Track up to 3 habits completely free. Level up to unlimited whenever you are ready.
             </p>
 
@@ -1400,7 +1387,11 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenAuth("signup")}
-                className="px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer shadow-lg bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 hover:from-blue-500 hover:via-indigo-500 hover:to-sky-400 text-white shadow-blue-600/30 hover:shadow-sky-500/35 whitespace-nowrap"
+                className={`px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer shadow-lg whitespace-nowrap ${
+                  isDark
+                    ? "bg-gradient-to-r from-slate-950 via-blue-950 to-indigo-950 hover:from-blue-900 hover:via-indigo-900 hover:to-slate-900 text-white shadow-slate-900/25"
+                    : "bg-gradient-to-r from-blue-500 via-indigo-500 to-sky-400 hover:from-blue-400 hover:via-indigo-400 hover:to-sky-300 text-white shadow-sky-500/25"
+                }`}
               >
                 Start tracking free
               </button>
@@ -1408,13 +1399,13 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
           </div>
 
           <div
-            className={`mt-12 pt-6 border-t flex flex-col sm:flex-row items-center justify-between text-xs gap-3 ${
-              isDark ? "border-white/[0.14] text-slate-200/85" : "border-slate-900/[0.08] text-slate-600"
+            className={`mt-4 pt-6 border-t flex flex-col sm:flex-row items-center justify-between text-xs gap-3 ${
+              isDark ? "border-slate-900/[0.12] text-slate-700" : "border-white/[0.14] text-slate-300"
             }`}
           >
             <div className="flex items-center gap-2">
               <GammyLogo size={18} />
-              <span className={`font-bold ${isDark ? "text-white" : "text-slate-950"}`}>Gammy</span>
+              <span className={`font-bold ${isDark ? "text-slate-950" : "text-white"}`}>Gammy</span>
               <span>© {new Date().getFullYear()} Minimal Habit Systems</span>
             </div>
             <div className="flex items-center gap-5">
